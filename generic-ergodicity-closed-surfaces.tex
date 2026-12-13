@@ -189,7 +189,7 @@ In the second line we used $\log^- r=\max(0,-\log r)$ for $r>0$ and the elementa
 \[
  \log^-|\xi-it|\leq\sum_{j=0}^{\lceil\log(1/t)\rceil}\mathbf1_{\{ |\xi|<e^{-j}\}}.
 \]
-The logarithms in the first line are legitimate: the negative parts are bounded by $\log(1/t)$ per eigenvalue and the determinant identity bounds the positive part of their sum by the integrable product norm and the integrable sum of $-\log|b_i|$. The integral of the negative part is all that is used in the lower bound.
+The logarithms in the first line are legitimate: the negative parts are bounded by $\log(1/t)$ per eigenvalue and the determinant identity bounds the positive part of their sum by the logarithm of the product norm and the sum of $|\log|b_i||$, both integrable. The integral of the negative part is all that is used in the lower bound.
 
 We compare the last eigenvalue counts with those for the windows of length $L_j$. For a fixed positive integer $L$, write $N=qL+r$, $0\leq r<L$, and remove the couplings between consecutive blocks of $L$ indices, leaving one block of length $r$ if $r>0$. The resulting matrix differs from $J_N$ by rank at most $2q$. By the min--max principle its eigenvalue count in an open interval differs by at most $4q$. Each complete block of the resulting matrix has the distribution of $J_L$, by invariance of $\nu$ under $T$. The final block contributes at most $r$. Thus for each open interval $I$,
 \[
