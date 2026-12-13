@@ -1,0 +1,1059 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Generic ergodicity on closed surfaces},pdfauthor={Joshua Paik, Federico Rodriguez Hertz, Yitzchak Shmalo}}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lya}{\mathcal L}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\logm}{\log^-}
+\newcommand{\Nc}{{N_{\rm c}}}
+\title{Generic ergodicity on closed surfaces}
+\author{Joshua Paik \and Federico Rodriguez Hertz\thanks{Pennsylvania State University, State College, PA 16802, USA.}
+\and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an argument for density, in the $C^1$ topology, of conservative surface diffeomorphisms having a hyperbolic ergodic component of arbitrarily large measure. The argument uses a spectral estimate for induced derivative cocycles, a Rokhlin tower with large derivative returns, and a perturbative merger of Pesin homoclinic classes. The proposed approximation statement implies generic ergodicity. The manuscript is a proof candidate for independent verification.
+\end{abstract}
+\section{Introduction}
+Let $M$ be a closed connected smooth surface and let $m$ be a smooth positive probability density on $M$. Denote by $\operatorname{Diff}^r_m(M)$ the space of $C^r$ diffeomorphisms preserving $m$. Fix a smooth Riemannian metric whose area density is $m$ and fix $0<\alpha<1$. Norms of derivatives are operator norms for this metric. The notation $B_M(x,r)$ denotes a metric ball; $N_r(K)=\{x:\operatorname{dist}(x,K)<r\}$ is the open $r$-neighborhood of a set $K$. Unnumbered positive constants $c,C$ may change from line to line; their relevant parameter dependencies are stated in the estimates. The $C^{1+\alpha}$ class means a $C^1$ map with $\alpha$-H\"older derivative in smooth local charts. We first work with an oriented surface and maps preserving its area form; the extension to general area-preserving maps is given in Section~\ref{sec:orientation}.
+
+For $f\in\operatorname{Diff}^{1+\alpha}_m(M)$ let $\lambda_f^+(x)$ be the largest Lyapunov exponent at an Oseledets regular point \cite{Oseledets,BarreiraPesin} $x$. Put
+\[
+ H_f=\{x:\lambda_f^+(x)>0\},\qquad \Lya(f)=\int_M\lambda_f^+(x)\,dm(x).
+\]
+These are defined modulo sets of measure zero. A periodic orbit of minimal period $p$ is called nonresonant if neither eigenvalue of its return derivative $D_x f^p$ is a root of unity. The following are the two main statements.
+
+\begin{theorem}[Merger of ergodic components]\label{thm:target}
+Suppose $f\in\operatorname{Diff}^{1+\alpha}_m(M)$, $m(H_f)>0$, and every periodic orbit of $f$ is nonresonant. For every $C^1$ neighborhood $\mathcal U$ of $f$ and every $\delta>0$, there is $g\in\mathcal U\cap\operatorname{Diff}^{1+\alpha}_m(M)$ with a hyperbolic ergodic component $\mathcal E$ such that
+\[
+ m(\mathcal E)>m(H_f)-\delta,\qquad
+ |\Lya(g)-\Lya(f)|<\delta.
+\]
+\end{theorem}
+
+\begin{theorem}[Large hyperbolic ergodic components]\label{thm:generic}
+For every $C^1$ neighborhood $\mathcal U$ of an element of $\operatorname{Diff}^1_m(M)$ and every $\delta>0$, there is $g\in\mathcal U\cap\operatorname{Diff}^{1+\alpha}_m(M)$ with a hyperbolic ergodic component $\mathcal E$ satisfying $m(\mathcal E)>1-\delta$.
+\end{theorem}
+
+\begin{corollary}[Generic ergodicity]\label{cor:generic}
+The area-ergodic diffeomorphisms form a residual subset of $\operatorname{Diff}^1_m(M)$.
+\end{corollary}
+
+The proof of Theorem~\ref{thm:generic} is reduced to Theorem~\ref{thm:target} and Proposition~\ref{prop:surfacehyperb}, which produces a large hyperbolic set, not necessarily one ergodic component. Both arguments use the spectral estimate of Section~\ref{sec:spectral}. If $B$ is an open inducing domain of positive area, $S_f:B\to B$ denotes the first-return map and $\mu_B=m|_B/m(B)$ denotes normalized area on $B$. Proposition~\ref{prop:domainuniform} gives a small perturbation $g=f\circ P$, with $P$ equal to the identity outside $B$, for which
+\begin{equation*}
+ \int_B\lambda^+_{S_g}\,d\mu_B\geq\int_B\log\|DS_f\|\,d\mu_B-C.
+\end{equation*}
+Here $\lambda^+_{S_g}$ is the top exponent per induced return. The constant $C$ does not depend on the choice of $B$ or on the return derivative of $f$. Proposition~\ref{prop:repair} gives the corresponding estimate with a uniform H\"older bound for the perturbations on a family of shrinking domains. This second form is used to preserve the Pesin manifolds while connecting the periodic representatives of different ergodic components. Sections~\ref{sec:genericgrowth} and \ref{sec:largemass} supply a section for which the first estimate creates nonzero exponents on almost full area.
+
+For a hyperbolic periodic orbit $O(p)$, write $W_f^s(O(p))$ and $W_f^u(O(p))$ for the unions of the stable and unstable manifolds of its points. For a regular hyperbolic point $x$, write $W_f^s(x)$ and $W_f^u(x)$ for its global Pesin stable and unstable manifolds. Define
+\begin{align*}
+ \Hc_f^s(p)&=\{x\in H_f:W_f^s(x)\pitchfork W_f^u(O(p))\ne\varnothing\},\\
+ \Hc_f^u(p)&=\{x\in H_f:W_f^u(x)\pitchfork W_f^s(O(p))\ne\varnothing\},\\
+ \Hc_f(p)&=\Hc_f^s(p)\cap\Hc_f^u(p),
+\end{align*}
+where $\pitchfork$ denotes a transverse intersection. A hyperbolic ergodic component is an invariant measurable set of positive area, contained in $H_f$ modulo zero, on which normalized restricted area is ergodic.
+
+\paragraph{Periodic representatives of the hyperbolic part.} Let $\mu$ be an ergodic $f$-invariant probability measure on $M$ with one positive and one negative Lyapunov exponent and without atoms. Buzzi, Crovisier and Sarig prove, as a strengthening of Katok's horseshoe theorem \cite{KatokClosing}, that there is a transitive hyperbolic set $\Lambda$ (a horseshoe) and an ergodic measure $\nu$ on $\Lambda$ homoclinically related to $\mu$ \cite[Theorem 2.12(4)]{BCS}; here two such measures $\mu_1,\mu_2$ are homoclinically related when there are sets $A_1,A_2$ with $\mu_i(A_i)>0$ such that $W^u_f(x_1)\pitchfork W^s_f(x_2)\neq\varnothing$ for all $(x_1,x_2)\in A_1\times A_2$, and also with the roles of $1$ and $2$ exchanged \cite[Definitions 2.9--2.10]{BCS}. Let $O(p)\subset\Lambda$ be a hyperbolic periodic orbit, and let $\mu_{O(p)}$ be its invariant probability. Any two ergodic measures on the transitive hyperbolic set $\Lambda$ are homoclinically related, so $\mu_{O(p)}$ is related to $\nu$, and by transitivity of the relation \cite[Proposition 2.11]{BCS} it is related to $\mu$. Since a set of positive $\mu_{O(p)}$-measure contains a point of $O(p)$, the inclusion with $\mu_{O(p)}$ in the first place gives a set $A$ with $\mu(A)>0$ such that $W^s_f(x)\pitchfork W^u_f(O(p))\neq\varnothing$ for every $x\in A$. The set $\Hc_f^s(p)$ is $f$-invariant, so it has full $\mu$-measure by ergodicity. The same argument with the other inclusion gives $\mu(\Hc_f^u(p))=1$. Hence $\mu(\Hc_f(p))=1$.
+
+We apply this to the measures of the ergodic decomposition of $m|_{H_f}$ (normalized). Since $f$ preserves area, the two exponents of almost every such measure sum to zero, and they are nonzero on $H_f$; so one is positive and one negative. Almost every such measure has no atoms: an atom of an ergodic measure is a periodic orbit carrying all of its mass, a periodic point with nonzero exponents is hyperbolic, there are countably many hyperbolic periodic points, and $m$ gives countable sets measure zero. The set of $x\in H_f$ lying in $\Hc_f(p)$ for some hyperbolic periodic point $p$ is a countable union of measurable sets, and its complement is null for almost every measure of the decomposition, hence $m$-null. Thus for $m$-almost every $x\in H_f$ there is a hyperbolic periodic orbit $O(p)$ with $x\in\Hc_f(p)$.
+
+Hyperbolic periodic points are countable: each is an isolated solution of a fixed-period equation, and a discrete collection of such isolated solutions in a second-countable space is countable. Hence a countable collection of the sets $\Hc_f(p)$ covers $H_f$ modulo zero. Discard its zero-measure members. Theorem A of \cite{RHRHTU}, applied with the smooth invariant probability $m$ to $f\in\operatorname{Diff}^{1+\alpha}_m(M)$ and a hyperbolic saddle $p$, identifies $\Hc_f^s(p)$ and $\Hc_f^u(p)$ modulo zero whenever both have positive measure, and makes their common class ergodic. On a conservative surface a regular point with a nontrivial stable or unstable direction is hyperbolic, so restricting to $H_f$ in our definitions loses no such points. The positive-measure classes are consequently either equal or disjoint modulo zero. Finitely many of them cover all but any prescribed positive measure of $H_f$.
+If $W^u(O(p))\pitchfork W^s(O(q))\ne\varnothing$, the inclination lemma \cite{PalisdeMelo} gives $\Hc^u(p)\subset\Hc^u(q)$ and $\Hc^s(q)\subset\Hc^s(p)$. Indeed any unstable arc crossing $W^s(O(p))$ has an iterate accumulating in $C^1$ on the relevant compact unstable arc of $p$, and the stable inclusion follows backward. If both two-sided classes are positive, equality of the two one-sided classes for each saddle gives $\Hc(p)=\Hc(q)$ modulo zero. Thus one transverse connection per edge of a connected graph suffices. No topological transitivity hypothesis is used in this criterion.
+
+\tableofcontents
+
+\section{Induced derivative cocycles}\label{sec:inducing}
+In this section $f\in\operatorname{Diff}^{1+\alpha}_m(M)$ is fixed and $B\subset M$ is open with $m(B)>0$ and $m(\partial B)=0$. Write $b=m(B)$ and $\mu=m|_B/b$. For $x\in B$, the first-return time and first-return map are
+\[
+ \tau_f(x)=\min\{n\geq1:f^n(x)\in B\},\qquad S_f(x)=f^{\tau_f(x)}(x).
+\]
+They are defined almost everywhere by recurrence. The map $S_f$ preserves $\mu$ and is invertible modulo null sets. Kac's formula \cite{Kac} gives $\int_B\tau_f\,d\mu\leq b^{-1}$. For almost every $x\in B$ the finite orbit from $x$ to its first return avoids $\partial B$. Near such a point $\tau_f$ is constant and $DS_f(x)=D_xf^{\tau_f(x)}$. In particular $\log\|DS_f\|$ is integrable, since it is bounded above by $\tau_f\log\max(1,\|Df\|_\infty)$. Here $\|Df\|_\infty$ denotes the supremum of the pointwise derivative norm. In dimension two the inverse norm is the same as the norm for a determinant-one matrix. The largest exponent $\lambda^+_{S_f}$ is the Lyapunov exponent of this derivative cocycle, per iterate of $S_f$.
+
+Let $P,R\in\operatorname{Diff}^{1+\alpha}_m(M)$ equal the identity off $B$ and put $g=f\circ P\circ R$. Since $P R$ maps $B$ onto itself, after the first application of $P R$ the orbit follows $f$ until the next visit to $B$. Therefore
+\begin{equation}\label{eq:induced}
+ \tau_g(x)=\tau_f(P R(x)),\qquad S_g(x)=S_f(P R(x))\quad\text{for a.e. }x\in B.
+\end{equation}
+In particular the return times have the same distribution. The unions of the return towers of the two maps are equal modulo zero: at level zero the base is $B$, and for $1\leq i<\tau_g(x)$, $g^i(x)=f^i(P R(x))$. On the complement of this common saturation the maps agree. The inducing formula for Lyapunov exponents then gives
+\begin{equation}\label{eq:kac}
+ \Lya(g)-\Lya(f)=b\left(\int_B\lambda^+_{S_g}\,d\mu-\int_B\lambda^+_{S_f}\,d\mu\right).
+\end{equation}
+To see the inducing identity, put $\overline\tau_f=\mathbb E_\mu(\tau_f\mid\mathcal I_{S_f})$, where $\mathcal I_{S_f}$ is the invariant sigma-algebra of $S_f$. At almost every $x\in B$, Birkhoff's theorem \cite{Walters} for the roof and the Lyapunov limit give $\lambda^+_{S_f}(x)=\overline\tau_f(x)\lambda_f^+(x)$. The tower decomposition and $S_f$-invariance of $\lambda_f^+|_B$ therefore give
+\[
+ \int_{\operatorname{Sat}_f(B)}\lambda_f^+\,dm
+ =b\int_B\tau_f\lambda_f^+\,d\mu
+ =b\int_B\overline\tau_f\lambda_f^+\,d\mu
+ =b\int_B\lambda^+_{S_f}\,d\mu,
+\]
+where $\operatorname{Sat}_f(B)=\bigcup_{i\in\mathbb Z}f^i B$. The same formula holds for $g$. Off their common saturation the two maps agree, as do their exponents. The sign of the induced exponent agrees almost everywhere on $B$ with the sign of the original exponent, since $1\leq\overline\tau_f<\infty$ almost everywhere (and likewise for $g$).
+
+Finally, differentiation of \eqref{eq:induced} and preservation of $\mu$ by $P R$ show that
+\begin{equation}\label{eq:step}
+ \int_B\log\|DS_g\|\,d\mu\geq\int_B\log\|DS_f\|\,d\mu-C,
+ \qquad C=\log\|DP^{-1}\|_\infty+\log\|DR^{-1}\|_\infty.
+\end{equation}
+Indeed $\|A L\|\geq\|A\|/\|L^{-1}\|$ for invertible matrices $A,L$. The upper bound with $C'=\log\|DP\|_\infty+\log\|DR\|_\infty$ follows in the same way. In particular these errors depend on the perturbations, not on the size of $DS_f$.
+
+\section{A spectral estimate for a two-dimensional cocycle}\label{sec:spectral}
+We first prove an abstract estimate, without any smoothness assumption on the base transformation. It will be applied to the derivative of the induced map in Section~\ref{sec:inducing}. In particular, the derivative of that map need not be bounded.
+
+\subsection{The cocycle and its Jacobi matrices}
+Let $(X,\nu)$ be a probability space and $T:X\to X$ an invertible measure-preserving transformation, defined modulo zero. Let
+\[
+ A:X\longrightarrow SL(2,\mathbb R),\qquad
+ A(x)=\begin{pmatrix}a(x)&b(x)\\c(x)&d(x)\end{pmatrix},
+\]
+be a measurable matrix-valued function such that $\log\|A\|\in L^1(\nu)$. Here $SL(2,\mathbb R)$ is the group of real $2\times2$ matrices of determinant one. Assume in addition, for this subsection, that $b(x)\ne0$ almost everywhere and $\log|b|\in L^1(\nu)$. For $x\in X$ and $i\in\mathbb Z$, write
+\[
+ A_i(x)=A(T^i x)=\begin{pmatrix}a_i(x)&b_i(x)\\c_i(x)&d_i(x)\end{pmatrix}.
+\]
+This defines all the coefficients in the following calculations. We suppress their dependence on $x$ only when working on a fixed orbit. For $n\geq1$ put $A^{(n)}(x)=A_{n-1}(x)\cdots A_0(x)$.
+
+For a sequence of vectors $(u_i,v_i)\in\mathbb R^2$ satisfying
+\[
+ \binom{u_{i+1}}{v_{i+1}}=A_i\binom{u_i}{v_i},
+\]
+the determinant-one identity and the first coordinate equation give
+\[
+ v_i=\frac{d_{i-1}u_i-u_{i-1}}{b_{i-1}},\qquad
+ \frac{u_{i+1}}{b_i}+\frac{u_{i-1}}{b_{i-1}}
+ =\left(\frac{a_i}{b_i}+\frac{d_{i-1}}{b_{i-1}}\right)u_i.
+\]
+Set $q_i=a_i/b_i+d_{i-1}/b_{i-1}$. For each integer $N\geq1$, define the real symmetric $N\times N$ matrix $J_N(x)$, indexed by $1,\ldots,N$, by
+\[
+ (J_N)_{ii}=q_i,\qquad (J_N)_{i,i+1}=(J_N)_{i+1,i}=-b_i^{-1}\quad(1\leq i<N),
+\]
+with all other entries zero. This is the Jacobi matrix for the orbit segment, with zero boundary values at indices $0$ and $N+1$. In particular its diagonal uses coefficients at indices $0$ through $N$, not just $1$ through $N$. The entries of $J_N$ are finite almost everywhere; they are not assumed to be bounded or integrable.
+
+For a complex number $E$ define
+\[
+ A_E(x)=A(x)\begin{pmatrix}1&0\\-E&1\end{pmatrix},\qquad
+ A_E^{(n)}(x)=A_E(T^{n-1}x)\cdots A_E(x).
+\]
+The integrated largest norm exponent of this complex matrix cocycle is
+\begin{equation}\label{eq:ell-def}
+ \ell(E)=\lim_{n\to\infty}\frac1n\int_X\log\|A_E^{(n)}(x)\|\,d\nu(x)
+ =\inf_{n\geq1}\frac1n\int_X\log\|A_E^{(n)}(x)\|\,d\nu(x).
+\end{equation}
+Norms here are Euclidean operator norms on $\mathbb C^2$. Existence of the limit follows from subadditivity, and Kingman's theorem \cite{Kingman} identifies it with the integral of the pointwise exponent. In particular $\ell(0)$ is the integrated largest exponent of the original cocycle.
+
+Right multiplication by the displayed shear changes $a_i$ to $a_i-Eb_i$ and leaves $b_i,d_i$ unchanged. Its Jacobi matrix is consequently $J_N-E I_N$, where $I_N$ is the identity matrix. Let $u_i(E)$ be the first coordinates of the solution of the perturbed recurrence starting with $(u_0,v_0)=(0,1)$. Then $u_1=b_0$. Expansion of a tridiagonal determinant by its last row gives
+\begin{equation}\label{eq:det-identity}
+ u_{N+1}(E)=\left(\prod_{i=0}^{N}b_i\right)\det(J_N-E I_N).
+\end{equation}
+For clarity, if $p_k(E)=\det(J_k-E I_k)$ and $p_0(E)=1$, then $p_1(E)=q_1-E$ and for $k\geq2$,
+\[
+ p_k(E)=(q_k-E)p_{k-1}(E)-b_{k-1}^{-2}p_{k-2}(E).
+\]
+The recurrence for $u_{k+1}(E)$ gives exactly this identity after division by $\prod_{i=0}^k b_i$.
+
+\subsection{A lower bound for the integrated exponent}
+For a real symmetric $L\times L$ matrix $J$ and an open interval $I\subset\mathbb R$, denote by $\mathbf 1_I(J)$ its orthogonal spectral projection onto the eigenspaces with eigenvalues in $I$. Its trace counts these eigenvalues with multiplicity. Choose a sequence of positive integers $(L_j)_{j\geq0}$. We use the following finite-window quantities:
+\begin{equation}\label{eq:Dj-def}
+ D_j=\frac1{L_j}\int_X\tr\mathbf 1_{(-e^{-j},e^{-j})}(J_{L_j}(x))\,d\nu(x)+\frac4{L_j}.
+\end{equation}
+The index $j$ controls the spectral interval, $L_j$ is its chosen orbit-window length, and $i$ in the preceding subsection is a time index inside a window. No limiting spectral measure is needed.
+
+\begin{lemma}\label{lem:finite}
+Under the hypotheses above,
+\[
+ \ell(0)\geq\int_X\log|b(x)|\,d\nu(x)-\sum_{j=0}^{\infty}D_j.
+\]
+If the series diverges the inequality is understood with right-hand side $-\infty$.
+\end{lemma}
+\begin{proof}
+First fix $0<t<1$ and set $E=it$. Let $\xi_1(x),\ldots,\xi_N(x)$ be the real eigenvalues of $J_N(x)$, repeated with multiplicity. By \eqref{eq:det-identity}, the fact that $(0,1)$ is a unit vector, and stationarity,
+\begin{align*}
+ \frac1{N+1}\int_X\log\|A_{it}^{(N+1)}\|\,d\nu
+ &\geq \int_X\log|b|\,d\nu+\frac1{N+1}\int_X\sum_{k=1}^N\log|\xi_k-it|\,d\nu\\
+ &\geq \int_X\log|b|\,d\nu
+ -\frac1{N+1}\sum_{j=0}^{\lceil\log(1/t)\rceil}
+ \int_X\tr\mathbf1_{(-e^{-j},e^{-j})}(J_N)\,d\nu.
+\end{align*}
+In the second line we used $\log^- r=\max(0,-\log r)$ for $r>0$ and the elementary bound
+\[
+ \log^-|\xi-it|\leq\sum_{j=0}^{\lceil\log(1/t)\rceil}\mathbf1_{\{ |\xi|<e^{-j}\}}.
+\]
+The logarithms in the first line are legitimate: the negative parts are bounded by $\log(1/t)$ per eigenvalue and the determinant identity bounds the positive part of their sum by the integrable product norm and the integrable sum of $-\log|b_i|$. The integral of the negative part is all that is used in the lower bound.
+
+We compare the last eigenvalue counts with those for the windows of length $L_j$. For a fixed positive integer $L$, write $N=qL+r$, $0\leq r<L$, and remove the couplings between consecutive blocks of $L$ indices, leaving one block of length $r$ if $r>0$. The resulting matrix differs from $J_N$ by rank at most $2q$. By the min--max principle its eigenvalue count in an open interval differs by at most $4q$. Each complete block of the resulting matrix has the distribution of $J_L$, by invariance of $\nu$ under $T$. The final block contributes at most $r$. Thus for each open interval $I$,
+\[
+ \limsup_{N\to\infty}\frac1{N+1}\int_X\tr\mathbf1_I(J_N)\,d\nu
+ \leq\frac1L\int_X\tr\mathbf1_I(J_L)\,d\nu+\frac4L.
+\]
+Apply this with $L=L_j$ and $I=(-e^{-j},e^{-j})$ for the finitely many $j$ in the bound at $it$. Taking the limit in the normalized norm integral proves
+\[
+ \ell(it)\geq\int_X\log|b|\,d\nu-\sum_{j\geq0}D_j.
+\]
+For each fixed $n$, the normalized integrated logarithmic norm in \eqref{eq:ell-def} is continuous in $E$: the norm is continuous pointwise and its logarithm lies between zero and $\sum_{i=0}^{n-1}\log\|A(T^i x)\|+n C_K$ for $E$ in a fixed compact set $K\subset\mathbb C$. The lower bound zero follows from the determinant-one condition. Hence $\ell$ is upper semicontinuous as the infimum in \eqref{eq:ell-def}. Letting $t\downarrow0$ proves the claim.
+\end{proof}
+
+\subsection{Frames for the induced derivative}\label{subsec:frames}
+We now explain how the abstract cocycle is obtained from an induced map. In this subsection let $S:B\to B$ be an induced area-preserving map as in Section~\ref{sec:inducing} and let $\mu$ be its normalized invariant area. Choose a measurable oriented orthonormal frame $F_x:\mathbb R^2\to T_xM$ at each $x\in B$. Such frames can be chosen using a finite atlas and a measurable partition subordinate to that atlas. Put
+\[
+ X=B\times\{0,1\},\qquad \nu=\mu\times\tfrac12(\delta_0+\delta_1),\qquad
+ T(x,e)=(S(x),1-e).
+\]
+For a real angle $\theta$, let $R_\theta$ denote the rotation matrix of angle $\theta$. Choose $\theta_0,\theta_1$ independently and uniformly from $[0,2\pi)$, once for the entire cocycle. For fixed choices of these two angles, the matrix-valued function on $X$ is
+\begin{equation}\label{eq:A-frames}
+ A(x,e)=R_{-\theta_{1-e}}F_{Sx}^{-1}\,DS(x)\,F_xR_{\theta_e}.
+\end{equation}
+The matrices $A_i$, the Jacobi matrices $J_N$, and the quantities $D_j$ in the preceding subsections now use the base point $(x,e)$ and the transformation $T$ just defined. The product $A^{(n)}(x,e)$ is the matrix of $D_xS^n$ in the rotated frames at its two endpoints. Its norm is exactly $\|D_xS^n\|$. Thus $\ell(0)=\int_B\lambda_S^+\,d\mu$ for every pair of angles. The added phase is only a device to make the source and target angles independent at each step, not a modification of $S$. The coefficients along a single orbit are not independent: the same two angles are reused at every step. Only the one-step average \eqref{eq:frames} is needed.
+
+Let $s=\|DS(x)\|\geq1$. The singular values of $DS(x)$ are $s,s^{-1}$. The upper-right coefficient $b(x,e)$ of \eqref{eq:A-frames} is the first coordinate of the image of the second unit vector of the source frame. Averaging over the independent target angle gives the logarithm of the length of that image minus $\log 2$. Averaging over the source angle next gives
+\begin{equation}\label{eq:frames}
+ \E_\theta\log|b(x,e)|=\log(s+s^{-1})-\log4\geq\log s-\log4.
+\end{equation}
+Indeed, for a diagonal matrix of singular values $s,s^{-1}$ the source length is the modulus of $a e^{i\varphi}+c e^{-i\varphi}$, where $a=(s+s^{-1})/2$, $c=(s-s^{-1})/2$; the mean of its logarithm is $\log a$ by the mean value property for $\log|1+z|$ on $|z|<1$. Also $\log^+|b|\leq\log s$, where $\log^+ r=\max(0,\log r)$. Consequently $\E_\theta\log^-|b|\leq\log4$. Since $\log\|DS\|\in L^1(\mu)$, Fubini's theorem proves that for almost every pair of angles the nonzero-entry and integrability assumptions of Lemma~\ref{lem:finite} hold. This remains true if $S$ itself is chosen from an independent probability space of maps, provided the integrated one-step norm is uniformly bounded in that family. The latter follows from Kac's formula for the perturbations considered below.
+
+\section{Spectral averaging by local conservative perturbations}\label{sec:jets}
+The purpose of this section is to bound the individual diagonal spectral projections of $J_L$ by randomizing a derivative at one visit of an actual orbit, while keeping all orbit points in that finite window fixed. In Sections~\ref{sec:jets}--\ref{sec:repair}, let $B$ be an inducing domain as in Section~\ref{sec:inducing}, let $P$ be a fixed conservative map equal to the identity off $B$, and let $R$ be a conservative map to be constructed, equal to the identity off $B$. Thus $g=f P R$ and its induced map is $S=S_f P R$. We write compositions without the composition sign when there is no ambiguity. The two phase angles of Section~\ref{subsec:frames} are independent of the perturbation parameters. A fixed finite set $K_0\subset B$ may be prescribed, on which $R$ must be the identity to first order.
+
+Fix a finite partition of the surface, modulo a set of area zero, into pieces with disjoint interiors and piecewise smooth boundaries, each contained in a smooth area chart. For instance one can use a sufficiently fine smooth triangulation subordinate to an area atlas. In each chart use Euclidean coordinates and the area form $dx\,dy$. In a chart piece write the input as $(x,y)$ and its image under $R$ as $(X,Y)$. We use a function $V$ of the mixed coordinates $(x,Y)$, zero off the piece, to define the map by
+\begin{equation}\label{eq:mixed}
+ y=Y+V_x(x,Y),\qquad X=x+V_Y(x,Y).
+\end{equation}
+All functions $V$ are defined on the full coordinate plane by extension by zero. The $C^2$ norm is the supremum norm of the function and its derivatives through order two. If it is small enough, $Y\mapsto Y+V_x(x,Y)$ is strictly increasing onto $\mathbb R$ for every $x$, so the first equation defines $Y$ uniquely and the second defines $X$. The inverse is obtained by solving $X=x+V_Y(x,Y)$ for $x$ at fixed $Y$. Equality of the mixed derivatives gives preservation of $dx\,dy$. The map fixes the complement of the region where $V$ is supported, because $(x,Y)=(x,y)$ solves the equations there. By invertibility the region is preserved. The functions and their first two derivatives vanish on the piece boundary, so the maps glue to a conservative diffeomorphism. Its derivative is
+\[
+ DR=\begin{pmatrix}
+ \beta_0-V_{YY}V_{xx}/\beta_0&V_{YY}/\beta_0\\-V_{xx}/\beta_0&1/\beta_0
+ \end{pmatrix},\qquad \beta_0=1+V_{xY}.
+\]
+The Hessian gives smooth coordinates on a fixed neighborhood of the identity of $\SL(2,\R)$, with Jacobian bounded above and below. All charts and cutoffs are fixed up to scale. The global map glues by the identity across seams. At each protected point $(x,y)$, the vanishing of the first and second derivatives of $V$ at the mixed point $(x,Y)=(x,y)$ ensures $R(x,y)=(x,y)$ and $DR(x,y)=I$.
+
+For a square cell $C$ of side $h>0$ in the mixed coordinates with center $(x_C,Y_C)$, put $z=((x-x_C)/h,(Y-Y_C)/h)\in[-1/2,1/2]^2$. Its core is the concentric square where the chosen smooth cutoff is identically one. At this cell add to $V$ the following polynomial multiplied by the cutoff:
+\begin{equation}\label{eq:poly}
+ h^2\left(U\cdot z+\tfrac12 z^\top H z\right),
+\end{equation}
+Here $a>0$ is the coefficient amplitude, $U\in\mathbb R^2$, and $H$ is a real symmetric $2\times2$ matrix. The two entries of $U$ and the three independent entries of $H$ are independent and uniform on $[-a,a]$. Each cell in a layer has its own five parameters; layers also have independent parameters. The random function is the sum of all layers. Their scale and amplitude choices, which guarantee convergence in $C^{2+\alpha}$, are specified below. Use cutoffs with transition width $\tau h$ and bounds $C_k\tau^{-k}$ on normalized derivatives. A layer has $C^2$ cost $C a\tau^{-2}$ and $C^{2+\alpha}$ cost $C a h^{-\alpha}\tau^{-2-\alpha}$. Disjoint cell interiors remove dependence on the number of cells. Retain only cells whose closures lie in the corresponding chart-piece interior and in $B$, and do not meet $K_0$. In these coordinates $K_0$ is viewed as the same point set in the mixed plane. Cells outside this collection contribute zero.
+
+For each realization of $V$, let $Y_V(x,y)$ be the solution of the first equation in \eqref{eq:mixed}. The physical input set of a mixed-coordinate cell $C$ is
+\[
+ C^{\mathrm{in}}=\{(x,y):(x,Y_V(x,y))\in C\}.
+\]
+A query of $C$ at an orbit point means that the point belongs to $C^{\mathrm{in}}$. A core query means that $(x,Y_V(x,y))$ belongs to its core. Cell boundaries, and their finitely many orbit preimages, may be discarded since they have zero area for every realization. A layer means one grid at one scale.
+
+\begin{lemma}[Averaging at a single visit]\label{lem:five}
+Fix a spectral layer with cell side $h$, amplitude $a$, a window length $L\geq1$, and $1\leq i\leq L$. For an initial point $x_0\in B$, its orbit in the window is $x_k=S^k x_0$, $0\leq k\leq L$. Use the Jacobi matrix $J_L(x_0,e)$ in the frames of \eqref{eq:A-frames}, with initial phase $e\in\{0,1\}$. For each retained cell $C$ let $F_{C,i}$ be the event that the query at time $i$ is the first visit to its physical input set; let $G_{C,i}\subset F_{C,i}$ be the event that this query is in the core and there is no other query of this cell among times $0,\ldots,L$.
+
+Condition on $x_0,e$, the angles, and every perturbation coefficient except the five of $C$. Then $F_{C,i}$ is independent of the remaining coefficients, and for $t>0$,
+\[
+ \E_C\left[\mathbf1_{G_{C,i}}\langle e_i,\mathbf1_{(-t,t)}(J_L)e_i\rangle\right]
+ \leq C_1\frac{t}{a}\mathbf1_{F_{C,i}}.
+\]
+Here $e_i$ is the $i$-th standard vector in $\mathbb R^L$, $\E_C$ integrates only the five parameters of the cell, and $C_1$ is uniform under the prescribed small $C^2$ bounds. The assertion is for almost every choice of the conditioned data. In particular, it does not require the orbit of $S$ to avoid all other cells, nor a uniform bound for $DS_f$.
+\end{lemma}
+\begin{proof}
+We first specify the event on which conditioning is valid. Fix the conditioned data of the statement. Write $V=V^0+V_C$, with $V^0$ the sum of all terms other than the cell term $V_C$. Its physical query set is
+\[
+ C^{\rm in}=\{(x,y):(x,Y_V(x,y))\in C\}.
+\]
+For each horizontal coordinate in the cell, $Y\mapsto Y+V_x(x,Y)$ is strictly increasing. At the two horizontal edges of $C$, the cell term and its first derivatives vanish. Thus the physical vertical interval, and hence $C^{\rm in}$, is independent of the five unconditioned coefficients. The same applies to every other cell of the layer. Outside $C^{\rm in}$ the map and its derivative are independent of these coefficients, apart from null boundary sets. Simulating the orbit with this cell term omitted determines the first-query time and the physical input at that time independently of its own parameters. No assertion of independence of subsequent query times is made.
+
+Write the normalized coordinate on the core as $z=( (x-x_C)/h,(Y-Y_C)/h)$. Let $H$ denote the three Hessian coefficients, and fix the physical input $(x,y)$. The generating equation, at fixed output $Z=(X,Y)$, is equivalent to
+\begin{equation}\label{eq:Uoutput}
+ U=\frac{1}{h}\binom{y-Y-V^0_x(x,Y)}{X-x-V^0_Y(x,Y)}-Hz.
+\end{equation}
+For fixed $H$ the absolute determinant of the derivative of $U$ with respect to $(X,Y)$ is
+\[
+ h^{-2}|1+V^0_{xY}+H_{12}|\leq C h^{-2}.
+\]
+This determinant is bounded below by $c h^{-2}$ as well. The inverse is single-valued, by the strict monotonicity equation. These calculations apply on the restricted core event even if the other values of $(U,H)$ put the query outside the core. The original parameter density is bounded by $C a^{-5}$, so the unnormalized law of $(Z,H)$ on the core is dominated by $C h^{-2}a^{-5}\,dZ\,dH$. The output range on the core event has diameter $O(ha)$: the equation for $Y$, with the cell removed, has derivative bounded below by a fixed positive constant, and the first derivatives of $V_C$ at the core are bounded by $C ha$. Thus $Y$ differs from the output coordinate for the omitted cell by at most $C ha$. The equation for $X$ and the uniform $C^2$ bound give the same estimate for $X$. No estimate involving the cutoff transition width is used for this core calculation. The output range therefore lies in a disk of area at most $C h^2a^2$ around the output with this cell term omitted.
+
+At fixed $Z$, the total Hessian is $D^2 V^0(x,Y)+H$. The displayed mixed-generating formula identifies its entries with smooth coordinates on a uniformly small neighborhood of the identity in $\SL(2,\R)$: its lower right entry is $1/\beta_0$, and the two off-diagonal entries recover $V_{xx}$ and $V_{YY}$. The derivative distribution at fixed $Z$ thus has support of diameter $O(a)$ in group coordinates and uniformly bounded change-of-variables constants. Let $C_x$ be the matrix of the rotated source frame $F_{x_i}R_{\theta_{(e+i)\bmod 2}}$ in the local input chart. Both its norm and the norm of its inverse are uniformly bounded. Parameterize $D R\,C_x$ by its second column $v\ne0$ and a scalar $s$:
+\[
+ D R\,C_x=\big[-J_0v/|v|^2+s v,\ v\big],
+ \qquad J_0=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Here $J_0$ is the positive quarter-turn matrix, $v$ is the second column, and $s$ is the first-column scalar product with $v$, divided by $|v|^2$. The determinant of the displayed matrix is one. All coordinate Jacobians are bounded on the compact region in question; in particular the two-dimensional range of $v$ has area at most $C a^2$ for each $Z$. Varying $s$ is exactly right multiplication by a shear in the source frame. This uses neither a bound nor a continuity estimate for the subsequent return derivative.
+
+At fixed output $Z$, the next return is $S_fP(Z)$, or $S_f P Q(Z)$ if an independent fixed auxiliary perturbation $Q$ is included. Fixing the output fixes the future orbit until its next query of $C^{\rm in}$. The no-revisit condition is therefore constant along the allowed slice (it is determined by that future orbit, computed with the cell removed). The past and the fixed input are also constant. The return branches and every other derivative factor are fixed on this event. Consequently the variation of the return derivative $A_i$ in the scalar parameter is $A_i(s)=A_i(s_0)\left(\begin{smallmatrix}1&0\\s-s_0&1\end{smallmatrix}\right)$. It leaves $b_i,d_i$ unchanged and adds $s-s_0$ to $a_i/b_i$. The Jacobi matrix for the window thus changes by $(s-s_0)E_{ii}$, with all other entries fixed. The factors defining $J_L$ use the inputs $x_0,\ldots,x_L$ and also the target frame at $x_{L+1}=S(x_L)$. The no-revisit event concerns exactly the inputs $x_0,\ldots,x_L$; the last output and its frame are fixed on the slice as well. No extra query at $x_{L+1}$ is required. The term $d_{i-1}/b_{i-1}$ is unchanged. The two random frame angles ensure, by Fubini over coefficients, initial points and angles, that zero off-diagonal coefficients occur on a set of total measure zero; the conditional estimate is required only on this full-measure set. The shear does not change $b_i$, so any exceptional slice with $b_i=0$ is discarded by the same Fubini argument.
+
+For a real symmetric matrix $J_0'$ let $E_{ii}=e_i e_i^T$ be the matrix of the orthogonal projection onto the $i$-th coordinate. The rank-one spectral averaging estimate is
+\[
+ \int_{\R}\langle e_i,\mathbf 1_{(-t,t)}(J_0'+s E_{ii})e_i\rangle\,ds\leq 2t.
+\]
+For completeness, the scalar diagonal resolvent at $E+i\epsilon$ is $1/(s+\zeta)$, with $\operatorname{Im}\zeta<0$ by the Schur complement. Its imaginary part integrates in $s$ to $\pi$. Integrate in $E\in(-t,t)$, divide by $\pi$ and use the spectral theorem and Fatou as $\epsilon\downarrow0$. Restrictions to the allowed $s$ values (core and parameter box) decrease the nonnegative integral. Combining the change of variables and the two transverse parameter volumes yields
+\[
+ C h^{-2}a^{-5}(C h^2a^2)(C a^2)2t\leq C' t/a.
+\]
+The event $F_{C,i}$ was independent of this cell's unconditioned parameters. After integrating the conditioned variables and summing over the cells of one layer at index $i$, there is no cell-count factor: the events $F_{C,i}$ are disjoint in the joint probability space of maps and initial points, since the physical cells within that layer have disjoint interiors. Their probabilities sum to at most one. This proves the required estimate after integration over the stationary initial point and all remaining coefficients and angles. The same proof works for either phase. All families are countable product probability spaces, and the uniform convergence of the generating functions makes the finite-orbit maps measurable; the exceptional return-boundary sets are null for each map, so Fubini applies to them too.
+\end{proof}
+
+\section{Recurrence estimates for the induced map}\label{sec:rec}
+The estimate in Lemma~\ref{lem:five} applies only at visits that are not repeated within the chosen window. We bound the excluded fraction by adding an independent family of perturbations of the position of the orbit points. All coefficients are chosen once; we never resample a coefficient along an orbit.
+
+For the quantitative small-domain estimate suppose the domains $B=B_r$ and protected finite sets $K_r\subset B_r$ satisfy, for some fixed constants,
+\begin{equation}\label{eq:geom}
+ cr^2\leq b_r\leq Cr,\quad m(N_h(\partial B_r))\leq Ch,\quad \# K_r\leq C r^{-P_0}.
+\end{equation}
+Bounds for the chart seams are included in the boundary bound. For each fixed $r$, in addition to the spectral layers, include a separate family of affine generating-function terms. Choose $\alpha<\beta<1$. At scales $\ell=2^{-k}\ell_0$, $k\geq0$, take four square grids with shifts $(0,0),(\ell/2,0),(0,\ell/2),(\ell/2,\ell/2)$ in each chart. At each cell use a smooth cutoff which equals one on the concentric square of side $3\ell/4$. With $z$ denoting the mixed coordinate normalized to that cell, the additional term on the core is
+\[
+ \kappa\ell^{2+\beta}(U z_1+W z_2),\qquad U,W\text{ independent and uniform on }[-1,1].
+\]
+Here $\kappa>0$ is a small fixed constant, and all layers are independent of the spectral jets. The $C^{2+\alpha}$ costs are summable, bounded by $C\kappa\sum\ell^{\beta-\alpha}$. Discard cells as before. The physical coordinate maps in \eqref{eq:mixed} and their inverses are uniformly Lipschitz. At scale $\ell$, the measure of points where the four cores do not provide an admissible cell is at most $C b_r^{-1}(\ell+r^{-P_0}\ell^2)$.
+
+\begin{lemma}[Midpoint recurrence]\label{lem:mid}
+Let $\mathbb P$ be the product probability of the coefficients defining $R$, and let $\E$ denote its expectation. For $n\geq1$ and $h>0$ define
+\[
+ Q(n,h)=\int \mu\{x\in B:\dist(S^n x,x)<h\}\,d\mathbb P,
+\]
+where $S=S_f P R$ for the realized coefficients. The same realization is used at every time. Here $\dist$ is distance for the fixed Riemannian metric. There exist $0<\sigma<1$, $\gamma_{\rm rec}>0$ and $P_1<\infty$, independent of $r$, such that
+\[
+ Q(n,h)\leq C r^{-P_1}\exp(C\log^2(n+1))h^{\gamma_{\rm rec} n^{-\sigma}},\qquad 0<h\leq1.
+\]
+\end{lemma}
+\begin{proof}
+At a fresh query on a motion core, fix the input and condition on all other coefficients. With $s=\kappa\ell^{1+\beta}$ and fixed physical input $(x,y)$, write $V^0$ for the function with the selected affine cell removed. On its core, the equations for the physical output $(X,Y)$ give
+\[
+ U=(y-Y-V_x^0)/s,\qquad W=(X-x-V_Y^0)/s.
+\]
+Thus the unnormalized output law has area density at most $C s^{-2}$. The density is with respect to area in the output chart, with bound uniform in the conditioned data. Applying the fixed map $S_f P$ preserves this density bound; so does propagating by the return map with that pair removed after the query, on the event of no revisit. More precisely, at first entry the physical input is independent of the pair, and the restricted output law on the core has density at most $Cs^{-2}$. On the event of no further query in the first $n$ inputs, all subsequent iterates are exactly the iterates of the induced map with this pair removed, starting at the new return point. Hence the conditional measure of the event $S^n x_0\in E$ is at most $Cs^{-2}m(E)$ times the indicator of first entry, for any measurable $E$ independent of the pair. For the near-return event take $E=B\cap B_M(x_0,h)$, where $x_0$ is the fixed initial point and $B_M(x_0,h)$ is its metric ball of radius $h$; $m(E)\leq Ch^2$. The image under the fixed return map of this restricted law remains bounded by the same density, since this map is invertible and area preserving modulo null sets. This uses area preservation, not regularity of the return map. Fix the grid at the chosen scale and the query time. For each cell the indicator of first entry is independent of that cell's two coefficients, as in Lemma~\ref{lem:five}. After averaging over all coefficients, these indicators sum to at most one: at the chosen time the physical input sets of distinct cells of this grid have disjoint interiors. We use this bound separately for each of the four shifted grids, so summing over all four costs at most a factor of four.
+
+Use the middle query $i=\lfloor n/2\rfloor$ among the $n$ inputs $x_0,\ldots,x_{n-1}$, excluding $x_n$. Throughout, a visit to a cell means a query of its entire physical input set $C^{\mathrm{in}}$ (as defined in Section~\ref{sec:jets}); a core visit also requires that the realized mixed coordinates lie in the core. We never condition on selecting the first grid whose core contains the input. By stationarity, the probability that this input has no retained core in any of the four grids is bounded by $C b_r^{-1}(\ell+r^{-P_0}\ell^2)$. The reason is that the four shifted cores cover the mixed plane except for cells discarded near the boundaries or protected points, and the map from mixed coordinates to physical inputs is uniformly bi-Lipschitz. If there is a retained core at this input, separate two cases. If at least one such cell has no other visit among the $n$ inputs, sum the fresh-query estimate over the four grids, using the multiplicity bound above. If every retained core containing the input belongs to a cell visited more than once, some other input shares one of those cells. The corresponding two inputs are at a time separation at most $\lfloor n/2\rfloor$ and at distance at most $D_{\rm rec}\ell$, where $D_{\rm rec}$ is a uniform geometric constant chosen to bound the physical diameters of both motion cells and spectral cells by their respective side lengths times $D_{\rm rec}$. The latter event is contained in the union of the near-return events indexed by the at most two other inputs at each possible time separation from the middle; it is not necessary to count that event once for each grid. Stationarity gives
+\[
+ Q(n,h)\leq C\kappa^{-2}h^2\ell^{-2-2\beta}
+ +\frac C{b_r}(\ell+r^{-P_0}\ell^2)
+ +2\sum_{k\leq\lfloor n/2\rfloor}Q(k,D_{\rm rec}\ell).
+\]
+Choose $\theta\in(1/2,1/(1+\beta))$, set $\sigma=\log_2(1/\theta)\in(0,1)$ and $\gamma_{\rm rec}=\min(\theta,2-2(1+\beta)\theta)>0$. At each recursion choose $\ell$ comparable to $h^\theta$. With a fixed scale-comparison constant $A_{\rm rec}\geq1$, put $Q_{\max}(n,h)=\max_{1\leq k\leq n}Q(k,h)$. We get $Q_{\max}(n,h)\leq C r^{-P_1}h^{\gamma_{\rm rec}}+nQ_{\max}(\lfloor n/2\rfloor,A_{\rm rec} h^\theta)$; the $n=1$ term has no sum. Enlarge constants for large radii, using $Q\leq1$. Indeed, writing $d=\lfloor\log_2 n\rfloor$ for the number of halvings, the radius at depth $k$ is at most $A_{\rm rec}^{1/(1-\theta)}h^{\theta^k}$, and the products of time prefactors are at most $n^d$. Each additive term has only one factor $r^{-P_1}$; the sum over the $d+1$ depths is bounded by $C r^{-P_1}(d+1)n^d h^{\gamma_{\rm rec}\theta^d}$. If a radius exceeds one, use $Q\leq1$ at that depth (with the same enlarged constants). Since $\theta^{\lfloor\log_2 n\rfloor}\geq n^{-\sigma}$, the conclusion follows.
+\end{proof}
+
+\paragraph{Why the deteriorating exponent is sufficient.} No uniform lower bound on the power of $h$ for all return lags is needed. With $h_j=h_*e^{-j/4}$ and $L_j\asymp j^p$, choose $1<p<1/\sigma$. Then the bound at the largest lag contains the factor $\exp(-c j^{1-p\sigma})$, which dominates $\exp(C\log^2 j)$ and every fixed polynomial in $j$. This is the reason for using a middle query: it halves the return lag when a repeated query is charged. A linear-in-lag recurrence loss would not give the required summable bound. The motion family is independent of the spectral family and all its parameters are chosen once for the entire map.
+
+\section{Perturbing induced exponents}\label{sec:repair}
+We apply Lemmas~\ref{lem:finite}, \ref{lem:five}, and \ref{lem:mid} in two parameter regimes. For a fixed inducing domain we want a loss independent of the domain, whereas for the shrinking domains in the connecting construction we require a uniform H\"older bound.
+
+\subsection{A fixed inducing domain}\label{sec:domainuniform}
+The first consequence is a bound whose cost is independent of the geometry of a fixed inducing domain. Its global H\"older norm is allowed to depend on that domain.
+
+\begin{proposition}[Fixed-domain spectral perturbation]\label{prop:domainuniform}
+Let $F$ be conservative $C^{1+\alpha}$ on a closed surface, and let $B$ be an open set of positive area with $m(N_h(\partial B))\leq C_B h$ for $0<h<1$. Write $b=m(B)$ and $\mu=m|_B/b$. For every prescribed small $C^1$ budget $\zeta>0$ there is a constant $C_\zeta<\infty$, independent of $B,F$, such that some conservative $C^{1+\alpha}$ map $P$ equal to the identity off $B$, with $\|P-\mathrm{id}\|_{C^1}<\zeta$, satisfies, for $g=FP$,
+\begin{equation}\label{eq:domainspectral}
+ \int_B\lambda^+_{S_g}\,d\mu\ \geq\ \int_B\log\|DS_F\|\,d\mu-C_\zeta.
+\end{equation}
+The constant can depend on $\alpha$, the fixed atlas and metric, and $\zeta$. If $F$ has nonresonant periodic monodromies, $g$ can be chosen with the same property. No bound uniform in $B$ for $[DP]_\alpha$ is asserted.
+\end{proposition}
+\begin{proof}
+Apply Sections~\ref{sec:jets} and \ref{sec:rec} with reference map $F$. In those sections the fixed precomposition is now the identity, or the independent map $Q$ of Lemma~\ref{lem:nonres} when nonresonance is required (condition on $Q$). Denote the random generating-function perturbation by $R$. The final perturbation $P$ in this proposition is $R$, or $Q R$ in the nonresonant case. Reserve part of the budget for $Q$ in the latter case. Use the motion family in Section~\ref{sec:rec}, with fixed dyadic scales, $\alpha<\beta<1$, and amplitude $\kappa>0$ small enough for the prescribed budget. With $B$ fixed, its discarded-cell bound is $C'_B\ell$ after normalization by $b$. The argument of Lemma~\ref{lem:mid} therefore gives
+\[
+ Q(n,h)\leq C''_B\exp(C\log^2(n+1))h^{\gamma_{\rm rec} n^{-\sigma}},\qquad 0<\sigma<1,
+\]
+where the constants are independent of the spatial mesh of the independent spectral family and of the intervening induced map. The four shifted grids are fixed in advance. The only estimate on the intervening map used in the density propagation is preservation of $\mu$. Fixed chart seams and the domain boundary have a linear neighborhood bound. Select $1<p<1/\sigma$, $L_j=\lceil(j+2)^p\rceil$, $\tau_j=[10(j+2)^2]^{-1}$, $a_j=a_*e^{-j/2}$ with $a_*>0$ sufficiently small for the budget. Put $h_j=h_*e^{-j/4}$, and choose $h_*>0$ only after $B$ is fixed. The $C^2$ cost of the generating functions is uniformly small independently of $h_*$, and for each fixed $h_*>0$ their $C^{2+\alpha}$ costs are summable.
+
+Let $D_j$ be the quantity in \eqref{eq:Dj-def}, computed for the induced derivative in \eqref{eq:A-frames}. In this section expectation includes both the angle pair and all perturbation parameters. To obtain its bound, sum Lemma~\ref{lem:five} over the $L_j$ diagonal projections. On the complementary event use $0\leq\langle e_i,\mathbf1_I(J)e_i\rangle\leq1$. The noncore fraction in retained cells is at most $C\tau_j$: each such cell loses at most this fraction of its mixed-coordinate area, the cells have disjoint interiors contained in $B$, and the mixed-to-input Jacobian is uniformly bounded. The discarded cells cost at most $C'_B h_j$ after normalizing area on $B$. For repeated queries, the number of indices in a cell visited at least twice is bounded by twice the number of ordered-in-time pairs in that cell. Each pair with lag $n$ has physical distance at most $D_{\rm rec} h_j$, with $D_{\rm rec}$ a fixed geometric constant, so stationarity bounds its expected count by $(L_j+1)Q(n,D_{\rm rec}h_j)$. Division by $L_j$ gives
+\[
+ \E D_j\leq C e^{-j}/a_j+C\tau_j+4/L_j+C'_B h_j
+       +C\sum_{n=1}^{L_j}Q(n,D_{\rm rec}h_j).
+\]
+For each fixed $B$, the sum of the last two terms tends to zero as $h_*\downarrow0$. Indeed for $D_{\rm rec}h_*\leq1$ the recurrence sum is dominated by a constant depending on $B$ times
+\[
+ \sum_{j\geq0}L_j\exp\big(C\log^2(L_j+1)-c j^{1-p\sigma}\big)<\infty,
+\]
+and each summand tends to zero. This proves that $h_*$ can be chosen deterministically, before choosing any realization, so that the sum of these two errors is at most one. The sum of the other three terms depends only on the budget and the fixed exponent parameters. Thus $\E\sum_jD_j\leq C_*$ with $C_*$ independent of $B$ and $F$. Use Lemma~\ref{lem:finite}, the frame average \eqref{eq:frames} and the lower half of \eqref{eq:step}. Here the latter estimate costs only the bound for $DP^{-1}$, since the base map is $S_F$ and $P$ preserves $\mu$. Select a realization, increasing the constant by one if necessary. This proves \eqref{eq:domainspectral}. The same estimates are uniform on conditioning on an independent $Q$ as in Lemma~\ref{lem:nonres}, with $P=QR$; include its small norm cost in the budget. The probability-one conclusion and the expectation estimate can be satisfied simultaneously. Every individual generating-function term and each auxiliary perturbation is zero to the required order off $B$; convergence in $C^1$ gives the identity first jet there, including on $\partial B$. Thus periodic orbits avoiding $B$ retain their derivatives. This proves the last assertion.
+\end{proof}
+
+\subsection{A family of shrinking domains}
+In this section and in Section~\ref{sec:regularity}, a map is \emph{supported in} an open set $U$ if it equals the identity, together with its first jet, on $M\setminus U$. Its closed support may meet $\partial U$; this is the case for the infinite layered constructions below, whose individual cells are compactly contained in $U$ while their union accumulates at $\partial U$. Such a map is still $C^{1+\alpha}$ across $\partial U$ when each cell map agrees with the identity to first order on the boundary of its cell and the cellwise H\"older constants of the derivative are bounded by a common $C$: for $x$ in a cell and $z$ on its boundary, $|Df(x)-I|=|Df(x)-Df(z)|\leq C|x-z|^\alpha$, so the global H\"older constant is at most $2C$.
+\begin{proposition}[Repair on thin domains]\label{prop:repair}
+Assume \eqref{eq:geom}, and $P_r$ is conservative, supported in $B_r$, with uniformly bounded $C^1$ norms for it and its inverse. Let $f$ be conservative $C^{1+\alpha}$. There exist conservative $R_r$ supported in $B_r$, fixing the first jets on $K_r$, with arbitrarily small uniform $C^1$ cost and uniformly bounded $C^{1+\alpha}$ norm, such that
+\[
+ \Lya(f P_r R_r)\geq\Lya(f)-C r(1+|\log r|)^{A_{\rm tail}}.
+\]
+Here $A_{\rm tail}$ is finite and can be chosen in terms of the exponent parameters. If $P_r$ are $C^{1+\alpha}$, so are the resulting maps. Moreover $\Lya(f P_r R_r)\to\Lya(f)$.
+\end{proposition}
+\begin{proof}
+Fix $h_*>0$ independently of $r$ in the small chart scale range. The quantity $D_j$ is the finite-window bound in Lemma~\ref{lem:finite}, defined in \eqref{eq:Dj-def} as the normalized integral of the spectral count for $J_{L_j}$ in $(-e^{-j},e^{-j})$ plus $4/L_j$. Here we will average $D_j$ over the map parameters and the two frame angles. Use the motion family of Section~\ref{sec:rec} and the independent spectral layers of Section~\ref{sec:jets} at scales
+\[
+ h_j=h_* e^{-j/4},\quad a_j=a_* e^{-j/2},\quad
+ \tau_j=1/[10(j+2)^2],\quad L_j=\lceil(j+2)^p\rceil,
+ \quad 1<p<1/\sigma.
+\]
+Use meshes with comparable sizes, in the fixed charts. Uniform $C^{2+\alpha}$ convergence follows from $\sum_j a_j h_j^{-\alpha}\tau_j^{-2-\alpha}<\infty$. Small fixed $\kappa,a_*$ enforce the desired $C^1$ budget. No lower bound on the radius of the original connecting perturbation balls is required.
+
+For each spectral layer, stationarity and pair counting bound the expected fraction of repeated-query indices by $C\sum_{n=1}^{L_j}Q(n,D_{\rm rec} h_j)$. Add the uniform noncore and discarded-cell bound $C\tau_j+C b_r^{-1}(h_j+r^{-P_0}h_j^2)$. Lemma~\ref{lem:five}, summed over the diagonal projections, gives
+\begin{align*}
+ \E D_j\leq {}& C e^{-j}/a_j+C\tau_j+4/L_j\\
+ &+C b_r^{-1}(h_j+r^{-P_0}h_j^2)
+ +C\sum_{n=1}^{L_j}Q(n,D_{\rm rec} h_j).
+\end{align*}
+The conditional estimates apply after integration over the independent angles, as in the preceding proof; no uniform lower bound on individual off-diagonal coefficients is needed. Choose $A_{\rm tail}>0$ with $A_{\rm tail}(1-p\sigma)>1$ and put $J_r=\lceil(1+|\log r|)^{A_{\rm tail}}\rceil$. For indices $j<J_r$ use $D_j\leq1+4/L_j$. By Lemma~\ref{lem:mid}, the tail of the recurrence sum is bounded by a constant times
+\[
+ r^{-P_1}\sum_{j\geq J_r}L_j\exp(C\log^2(L_j+1)-c j^{1-p\sigma}),
+\]
+which is bounded uniformly for small $r$. The other tail terms are summable uniformly, since the discarded-cell errors have only polynomial prefactors in $1/r$. Thus $\E\sum_j D_j\leq C(1+|\log r|)^{A_{\rm tail}}$. Average Lemma~\ref{lem:finite} over maps and frames, apply \eqref{eq:frames} and \eqref{eq:step}, and choose a realization with at most the resulting loss. The frames do not change the norm exponent. Equations \eqref{eq:induced}--\eqref{eq:kac} imply the lower bound. Increase the constant by one if needed when selecting a realization from the expectation estimate.
+
+For the upper bound, $g_r=f P_r R_r$ agrees with $f$ off $B_r$, and has uniformly bounded derivative and inverse derivative. For fixed $N$, outside a set of measure $\leq Nb_r$, its first $N$ iterates and derivatives coincide with those of $f$, modulo boundaries. Therefore $\int\log\|Dg_r^N\|\to\int\log\|Df^N\|$. Subadditivity, followed by $N\to\infty$, proves $\limsup_r\Lya(g_r)\leq\Lya(f)$. We assert no polylogarithmic rate for this upper bound.
+\end{proof}
+
+\section{Tempered local regularity}\label{sec:regularity}
+Suppose the connecting perturbation $P_r$ is a product of disjointly supported smooth area-preserving moves. Each support lies in a ball of radius $s_{r,j}$ contained in an $O(r)$-tube of a fixed compact set $K$ that is a finite union of images of rectifiable arcs with compact parameter intervals. There are at most $C r^{-P_2}$ balls, and each move satisfies $[D\psi_{r,j}]_\alpha\leq C s_{r,j}^{-\alpha}$ in fixed charts, with uniform $C^1$ bounds. This follows for the usual scaled elementary move: translate between two points whose separation is at most a fixed small proportion of the support radius, using the time-one map of a linear Hamiltonian times a smooth cutoff. In area coordinates, rescaling the cutoff gives the asserted H\"older estimate, with constants uniform over a finite atlas.
+
+\begin{lemma}[Local regularity on large measure]\label{lem:reg}
+For $g_r=f P_r R_r$ as in Proposition~\ref{prop:repair}, assume $B_r$ is in the same $O(r)$-tube. For each fixed $\kappa_1>0$ and sufficiently small $\rho>0$, on a set of measure at least $1-C_{\kappa_1}\rho-o_{\kappa_1,\rho}(1)$ as $r\to0$, all $n\in\mathbb Z$ satisfy
+\[
+ [Dg_r]_{\alpha;B(g_r^n x,c t_n)}\leq C t_n^{-\alpha},\qquad t_n=\rho e^{-\kappa_1|n|}.
+\]
+The constants in this estimate are independent of the smallest $s_{r,j}$.
+\end{lemma}
+\begin{proof}
+Truncate $P_r$ by removing the moves with $s_{r,j}<t$. The retained disjointly supported smooth moves have H\"older seminorm $\leq C t^{-\alpha}$ globally in local charts. Across supports, the first jet of each move agrees with the identity on its boundary. If $z,w$ belong to different retained supports of radii $s_1,s_2\geq t$, a short segment in a common coordinate chart leaves each support within distance $|z-w|$ of the corresponding endpoint. Hence, in that chart,
+\[
+ \begin{aligned}
+ |D\psi_1(z)-D\psi_2(w)|
+ &\leq |D\psi_1(z)-I|+|D\psi_2(w)-I|\\
+ &\leq C(s_1^{-\alpha}+s_2^{-\alpha})|z-w|^\alpha
+ \leq 2Ct^{-\alpha}|z-w|^\alpha.
+ \end{aligned}
+\]
+If one point lies outside all supports, its term is zero. The fixed chart comparisons and the uniform derivative bound handle pairs not lying in one small common chart. Composition with $f$ and $R_r$ preserves the bound up to a constant, since $R_r$ has a uniform H\"older derivative and is uniformly bi-Lipschitz. Away from the inverse image under $R_r$ of the $C t$-neighborhood of the small supports, the truncated and original maps agree locally on a ball of radius $ct$. The exceptional measure is at most $C r^{-P_2}t^2$.
+
+For $|n|\leq T_r=\lceil(P_2+2)|\log r|/(2\kappa_1)\rceil$, instead exclude the $(Cr+Ct_n)$-neighborhood of $K$; there the original map equals $f$ on the required local ball. The compact rectifiable arcs have a neighborhood bound $m(N_u(K))\leq C u$ for small $u$ (cover each arc by $O(1+\operatorname{length}/u)$ balls of radius $2u$). Invariance and the union bound give, for the early iterates, a loss of at most
+\[
+ C\sum_{|n|\leq T_r}(r+t_n)
+ \leq C r(2T_r+1)+C\rho\left(1+\frac{2}{e^{\kappa_1}-1}\right).
+\]
+For later iterates use the small-support exceptional sets. Their total measure is at most
+\[
+ C r^{-P_2}\sum_{|n|>T_r}t_n^2
+ \leq \frac{2C\rho^2r^2}{1-e^{-2\kappa_1}},
+\]
+where we used the definition of $T_r$. Fix $\kappa_1$ before $\rho$. The first term $C r(2T_r+1)$ and the last bound tend to zero as $r\to0$, proving the stated loss with $C_{\kappa_1}=C(1+2/(e^{\kappa_1}-1))\leq C(1+2/\kappa_1)$. Corresponding inverse-map estimates follow by inversion on a smaller ball using the uniform inverse derivative bound.
+\end{proof}
+The bound is independent of the minimum support radius.
+
+The order of choices is first the permitted measure loss, then the hyperbolicity and tempering rates, then $\rho$, then $r\downarrow0$. There is no need for a bound uniform as the tempering rate tends to zero. Any additional conservative factor supported in $B_r$ with uniform $C^{1+\alpha}$ and inverse-Lipschitz bounds may be included in $R_r$ in this argument: preimages of the exceptional neighborhoods have unchanged area, and radii are reduced by a fixed Lipschitz constant. In particular, an independent overlapping-chart perturbation and the final spectral repair can both be included. In particular, for the connecting construction of Section~\ref{sec:connecting} we take $g_r=fP_r\Theta_r Q_r R_r$ and apply this lemma with the single bounded-H\"older factor $\Theta_r Q_r R_r$ on the right of the disjoint elementary moves $P_r$. At early times all the perturbation factors equal the identity outside the tubes. This explicitly handles the repaired map, not just the original connecting map.
+
+\section{Exponent convergence and convergence of projective measures}\label{sec:projective}
+\begin{lemma}[Recovery of hyperbolic directions]\label{lem:projective}
+Suppose $f,g_j\in\operatorname{Diff}^{1+\alpha}_m(M)$, $g_j\to f$ uniformly and $Dg_j\to Df$ in measure (using local trivializations of the tangent bundle to compare maps with nearby images). Suppose also that their derivatives and inverse derivatives are uniformly bounded, and $\Lya(g_j)\to\Lya(f)$. Then
+\[
+ m(H_f\setminus H_{g_j})\to0,
+\]
+and on $H_f\cap H_{g_j}$ the stable and unstable directions converge in measure to those of $f$.
+\end{lemma}
+\begin{proof}
+Let $\pi:\mathbb P(TM)\to M$ be the projectivized tangent bundle, whose fiber is the space of unoriented lines in $T_xM$. For a diffeomorphism $h$, write $\mathcal D_h(x,L)=(h(x),D_xh(L))$. Its one-step logarithmic norm function is $\varphi_h(x,L)=\log\|D_xh|_L\|$. On $H_{g_j}$ let $E^s_{g_j}(x),E^u_{g_j}(x)$ be its Oseledets stable and unstable lines. Take an invariant finite measure $\omega_j$ on $\mathbb P(TM)$ with marginal $m|_{M\setminus H_{g_j}}$; it is obtained by taking weak limits of Ces\`aro averages of any measure with that marginal under the continuous map $\mathcal D_{g_j}$. Define
+\[
+ \nu_j^s=(\operatorname{id},E^s_{g_j})_*(m|_{H_{g_j}})+\omega_j,
+ \qquad
+ \nu_j^u=(\operatorname{id},E^u_{g_j})_*(m|_{H_{g_j}})+\omega_j.
+\]
+These are invariant probability measures with marginal $m$. On the complement of $H_{g_j}$ both exponents vanish, so $\int\varphi_{g_j}\,d\omega_j=0$. This follows by integrating the telescoping finite-time logarithmic norm and applying dominated convergence to its time average, using Oseledets' theorem and the uniform derivative and inverse derivative bounds. Every weak limit projects to $m$ and is invariant for the projectivized derivative of $f$: for continuous tests the errors on sets where the derivatives are not close are bounded by the base marginal, while on the complement the projective actions are close uniformly in the line. The same argument applies to the continuous logarithmic one-step norm observable of $f$. Its integrals on the two limits are respectively $-\Lya(f)$ and $\Lya(f)$. For an invariant measure $\nu$ with marginal $m$, invariance and dominated convergence give $\int\varphi_f\,d\nu=\int\lambda_f(x,L)\,d\nu(x,L)$, where $\lambda_f(x,L)$ is the forward exponent of a nonzero vector on $L$. On $H_f$ it is $-\lambda_f^+(x)$ on the stable line and $+\lambda_f^+(x)$ on all other lines; on the complementary set it is zero. Thus the minimum $-\Lya(f)$ forces the stable graph over $H_f$. For the measure with forward integral $+\Lya(f)$ use instead $\varphi_{f^{-1}}=-\varphi_f\circ\mathcal D_f^{-1}$. Its integral equals $-\Lya(f)$ and the stable line of $f^{-1}$ is the unstable line of $f$. This proves the asserted support of both limiting measures. The common lifts over $M\setminus H_{g_j}$ have weak limits dominated by both limiting probability measures. Over $H_f$ the two latter measures are mutually singular, so the common part has no mass there. Restriction to the measurable set $H_f$ and convergence of mass on it are justified by regular approximation, since all marginals are dominated by $m$. This proves the first claim. Lusin approximation of the measurable limiting graphs gives convergence in measure on the hyperbolic intersection.
+\end{proof}
+
+\section{Uniform plaques and retention of Pesin classes}\label{sec:retention}
+
+We first record the local form of stable-manifold uniqueness used in the compactness argument. Membership in a global immersed stable curve is not sufficient for that argument.
+
+\begin{lemma}[Identification of the local stable branch]\label{lem:localbranch}
+Let $h$ be a $C^{1+\alpha}$ surface diffeomorphism preserving area, let $x$ be a hyperbolic regular point of $h$, and let $b>0$. There exists $r_x>0$ such that every point $z$ satisfying
+\[
+ d(h^n z,h^n x)\leq r_x e^{-bn}\qquad(n\geq0)
+\]
+belongs to a single embedded local Pesin stable plaque through $x$. The analogous statement holds for backward iterates and the unstable plaque.
+
+In particular, if $z(t)$ is a $C^1$ curve with $z(0)=x$, $z'(0)\ne0$, and $d(h^n z(t),h^n x)\leq C|t|e^{-bn}$, its restriction to a sufficiently small interval contains an intrinsic neighborhood of $x$ in $W_h^s(x)$. Moreover, on any compact parameter interval on which that estimate holds, the curve is contained in one embedded branch of the global stable manifold: the branch can be obtained by pulling back a local stable plaque at a sufficiently late iterate.
+\end{lemma}
+\begin{proof}
+Write $\lambda=\min(\lambda_h^+(x),b)>0$ and $\epsilon=\lambda/100$, so that $0<\epsilon<\min(b,\lambda)/10$. Since $h$ preserves area, the exponents of $x$ are $\pm\lambda_h^+(x)$, and by \cite[Proposition (2.2)]{KatokClosing} the point $x$ belongs to $\Lambda^1_{\lambda_h^+(x),\ell}$ for some $\ell$. These sets increase as the rate decreases \cite[p.~146]{KatokClosing}, so $x\in\Lambda^1_{\lambda,\ell}$. We use the Lyapunov charts of \cite[Proposition (2.3)]{KatokClosing} at the rate $\lambda$ along the orbit of $x$. By \cite[(2.2)]{KatokClosing} the distortion $A(h^nx)$ of the charts grows at most like $e^{2\lambda\alpha 10^{-3}n}$. The radius of the standard box is a fixed multiple of $A^{-1/\alpha}$ \cite[p.~148]{KatokClosing}, so it decreases at most like $e^{-2\lambda 10^{-3}n}$; both rates are below $\epsilon$. In these charts the stable linear part and the inverse of the unstable linear part contract by at least $e^{-99\lambda/100}=e^{-\lambda+\epsilon}$ \cite[(2.4)]{KatokClosing}. The H\"older bound \cite[(2.5)]{KatokClosing} makes the nonlinear part as small as we like after a fixed reduction of the radii, as in \cite[(2.7)]{KatokClosing}. Consequently, for $x_n=h^n x$, the charts $\Psi_n$ centered at $x_n$ have the following properties. Their coordinate domains contain squares $|w|_\infty\leq q_n$, where $q_n\geq q_*e^{-\epsilon n}$; the physical images contain balls of radius $c_*e^{-2\epsilon n}$; and the inverse coordinate maps on those balls have Lipschitz constant at most $C_*e^{\epsilon n}$. Here $q_*,c_*,C_*>0$ may depend on $h,x$. The coordinate expression of $h$ along this orbit, where it is evaluated in these charts, has the form
+\[
+ w_{n+1}=L_n w_n+R_n(w_n),\qquad
+ L_n=\operatorname{diag}(a_n,d_n),\qquad
+ |a_n|,\ |d_n|^{-1}\leq e^{-\lambda+\epsilon}=:\vartheta<1.
+\]
+We take the chart neighborhoods so that the remainders are defined on the indicated coordinate squares (using the larger underlying coordinate neighborhoods at the target), $R_n(0)=0$, $DR_n(0)=0$, and $\|DR_n\|\leq\xi$ there, for an arbitrarily small fixed $\xi>0$. These are the usual tempered Lyapunov-coordinate estimates: the linear coordinate changes and their inverses are tempered, and the allowed radii are reduced to control the $\alpha$-H\"older nonlinear terms. The displayed rates follow by taking the original tempering tolerances smaller than $\epsilon$; a fixed reduction of all radii does not change the rates. Extend $R_n$ to a globally Lipschitz map $\bar R_n$ equal to $R_n$ on $|w|_\infty\leq q_n/2$, with $\bar R_n(0)=0$ and Lipschitz constant at most $C\xi$, uniformly in $n$. For example multiply by a smooth cutoff supported in the square of side $2q_n$, equal to one on the half square. The bound $|R_n(w)|\leq\xi |w|$ controls the derivative of the cutoff.
+
+For $0\leq i\leq n$ let $A_s(n,i)=a_{n-1}\cdots a_i$, with $A_s(i,i)=1$. For $i\geq n$ let $A_u(n,i+1)=d_n^{-1}\cdots d_i^{-1}$. Fix the initial stable coordinate $s$. On the Banach space of bounded forward sequences $w=(w_n)_{n\geq0}$ define
+\[
+ (\mathcal T_s w)_n=\left(
+ A_s(n,0)s+\sum_{i<n}A_s(n,i+1)\bar R_i^s(w_i),\quad
+ -\sum_{i\geq n} A_u(n,i+1)\bar R_i^u(w_i)\right).
+\]
+In the supremum norm its Lipschitz constant is at most $C\xi/(1-\vartheta)$, since the stable and inverse unstable products are bounded by the corresponding powers of $\vartheta$. Take $\xi$ small enough that this is less than $1/2$. The operator has a unique bounded fixed point for each $s$. Conversely any bounded solution of the recurrence with initial stable coordinate $s$ is this fixed point: use the forward stable recurrence, and iterate the unstable recurrence backward from time $m$ to $n$, then let $m\to\infty$. The term containing the bounded coordinate at time $m$ tends to zero, because $|A_u(n,m)|\leq\vartheta^{m-n}$.
+
+For clarity, this unique bounded fixed point is the local stable graph when $|s|$ is small. Choose $\epsilon<\beta_{\rm loc}<\lambda-\epsilon$ and use the weighted norm $\sup_n e^{\beta_{\rm loc} n}|w_n|_\infty$. The same geometric series converge, now with stable ratio $\vartheta e^{\beta_{\rm loc}}<1$ and inverse unstable ratio $\vartheta e^{-\beta_{\rm loc}}<1$. By choosing $\xi$ still smaller the weighted operator is also a contraction. Its fixed point has norm at most $2|s|$ and is therefore inside $|w_n|_\infty<q_n/2$ for every $n$ when $|s|<q_*/4$. It is a true orbit, converging exponentially to $x_n$. This is the local stable graph in Pesin coordinates. Equivalently, the local stable manifold given by the Pesin stable manifold theorem must agree with this graph on a sufficiently small interval by the bounded-solution uniqueness just proved. Its initial parameter is exactly the stable coordinate, and the graph is tangent to the stable coordinate axis. The embedded plaque can be taken on a fixed smaller interval about $s=0$.
+
+Suppose now that $d(h^n z,x_n)\leq r_x e^{-bn}$. Choose $r_x$ small relative to $c_*,q_*,C_*$ and the smaller stable interval. All these points belong to the physical chart balls, and their coordinates satisfy $|\Psi_n^{-1}(h^n z)|_\infty\leq C_*r_x e^{-(b-\epsilon)n}<q_n/2$. Hence they solve the extended recurrence and are bounded. Uniqueness gives membership in the single local graph. For a curve satisfying the estimate in the statement, restrict $|t|$ so that $C|t|<r_x$. Its nonzero derivative at the center and the local graph parametrization imply that its stable coordinate contains an open interval about zero, giving the intrinsic neighborhood.
+
+Finally, on a compact parameter interval the same bound places the whole image curve in the half squares at all sufficiently large $n$, because $b>2\epsilon$. At that time the stable coordinates are uniformly small compared with the local chart radii. More explicitly the weighted fixed-point construction starting at time $n$ applies with $q_*e^{-\epsilon n}$ in place of $q_*$, since $q_{n+k}\geq q_*e^{-\epsilon(n+k)}$. For sufficiently large $n$ the entire curve at time $n$ lies on this one local graph by bounded-solution uniqueness on the tail. Pull it back by $h^{-n}$. This also identifies its tangent with that of the global stable manifold at every point where the parametrization is an immersion. Apply the same proof to $h^{-1}$ for the unstable case.
+\end{proof}
+
+\begin{proposition}[Retention under tempered local estimates]\label{prop:retain}
+Let $p$ be a hyperbolic periodic point of $f$. Suppose the assumptions of Lemma~\ref{lem:projective} hold, and the local estimates of Lemma~\ref{lem:reg} hold for the sequence $g_j$, for every $\kappa_1>0$ and sufficiently small $\rho>0$, with measure loss at most $C_{\kappa_1}\rho+o(1)$ as $j\to\infty$. Let $K$ be a fixed compact finite union of rectifiable arcs and assume that for some sequence $r_j\to0$,
+\[
+ g_j=f\quad\text{on }M\setminus N_{r_j}(K),\qquad K\cap O(p)=\varnothing,
+\]
+\[
+ K\cap W_f^s(O(p))\ \text{and}\ K\cap W_f^u(O(p))\quad\text{are countable}.
+\]
+Then
+\[
+ m(\Hc_f(p)\setminus\Hc_{g_j}(p))\to0.
+\]
+The orbit $O(p)$ and its first derivative jets are unchanged for all sufficiently large $j$.
+\end{proposition}
+\begin{proof}
+Since $K$ is compact and disjoint from the finite orbit $O(p)$, the distance between them is strictly positive. For large $j$, the maps $f$ and $g_j$ coincide on one fixed neighborhood of $O(p)$. In particular the orbit and its derivatives are unchanged there.
+
+Fix an allowed measure loss $\varepsilon_0>0$. We construct, for each sufficiently large $j$, a measurable set $G_j\subset H_f\cap H_{g_j}$ such that $m(H_f\setminus G_j)<\varepsilon_0$ and the stable and unstable manifolds of $g_j$ through the points of $G_j$ contain plaques with size and $C^{1+\alpha}$ bounds independent of $j$. Choose $a>0$ so that the set $0<\lambda_f^+<2a$ has small measure. Choose a block length $N$ (large, as specified below). Put $F_j=g_j^N$ and $M_j(x)=\log\|D_xF_j\|\geq0$. For $x\in H_{g_j}$ define the two norm defects by
+\[
+ D_j^s(x)=M_j(x)+\log\|D_x F_j|_{E^s_{g_j}(x)}\|,\qquad
+ D_j^u(x)=M_j(x)-\log\|D_x F_j|_{E^u_{g_j}(x)}\|.
+\]
+Extend them by zero on $M\setminus H_{g_j}$. Both are nonnegative, and
+\[
+ \int(D_j^s+D_j^u)\,dm\leq2(\int M_j\,dm-N\Lya(g_j)).
+\]
+For fixed $N$, the finite-time derivatives converge in measure. In local trivializations the chain rule reduces this to convergence of $Dg_j(g_j^i x)$ to $Df(f^i x)$ in $m$-measure for $0\leq i<N$. This follows from $Dg_j\to Df$ in measure, preservation of $m$ by $g_j^i$, uniform convergence $g_j^i\to f^i$, and uniform continuity of $Df$. More explicitly, the measure of the set on which $\|Dg_j(g_j^i x)-Df(g_j^i x)\|>\varepsilon$ equals the measure of the corresponding one-step exceptional set, while the difference between the values of $Df$ at $g_j^i x$ and $f^i x$ tends uniformly to zero in compatible charts. The common derivative bound in Lemma~\ref{lem:projective} bounds $M_j$ uniformly for fixed $N$, so $\int M_j\,dm\to\int\log\|Df^N\|\,dm$. Kingman's theorem permits $N^{-1}$ times the right-hand side to be made arbitrarily small, first taking $N$ large and then $j$ large. Also $M_j/N\geq a$ on most of $H_f$ for these choices.
+
+Discard $H_f\setminus H_{g_j}$ using Lemma~\ref{lem:projective}. For fixed $j$ and $x\in H_f\cap H_{g_j}$, let $x_i=F_j^i x$. For the remainder of the forward argument abbreviate $M_i=M_j(x_i)$, $D_i^s=D_j^s(x_i)$, $D_i^u=D_j^u(x_i)$, and $A_n=\sum_{i=0}^{n-1}M_i$ (with $A_0=0$). The maximal ergodic inequality \cite{Walters} applied to $Nc-M_j$ bounds the measure of points with $M_j(x)\geq Na$ and $\inf_n A_n/(Nn)<c$ by $c/a$: on the maximal exceptional set $E$ one has $\int_E M_j\leq Nc\,m(E)$. Choose $c\ll a$, then $\eta\ll c$. The maximal inequality applied to the nonnegative function $D_j^s+D_j^u$ bounds the measure where some initial average exceeds $N\eta$ by $(N\eta)^{-1}\int_M(D_j^s+D_j^u)\,dm$. Choose $N$ sufficiently large after $c$ and $\eta$, and then take $j$ sufficiently large. Outside the discarded sets, for all $n\geq1$,
+\begin{equation}\label{eq:cum}
+ A_n\geq Ncn,\qquad \sum_{i=0}^{n-1}(D_i^s+D_i^u)\leq N\eta n.
+\end{equation}
+Apply the same estimates to the inverse maps. Fix $\gamma\in(0,1)$, and choose $\eta,\kappa_1>0$ small enough that
+\[
+ 2\eta+\alpha\kappa_1<c\min(1-\gamma,\alpha\gamma),\qquad \kappa_1<\gamma c.
+\]
+Choose $N$ large after $a,c,\eta$, and then choose a uniform lower bound $\vartheta_0>0$ for the sine of the initial angle on most of $H_f\cap H_{g_j}$, using Lemma~\ref{lem:projective}. Choose $\rho$ sufficiently small for the loss in Lemma~\ref{lem:reg}. Define $G_j$ to consist of the common regular hyperbolic points in $H_f\cap H_{g_j}$ satisfying \eqref{eq:cum} for $g_j$ and $g_j^{-1}$, the initial sine bound $\sin\angle_0\geq\vartheta_0$, and the two-sided local estimates of Lemma~\ref{lem:reg} for these $\kappa_1,\rho$. For sufficiently large $j$ the sum of the excluded measures in $H_f$ is less than $\varepsilon_0$: the losses are controlled by the small-exponent set, the two maximal inequalities, convergence of the hyperbolic directions, and the local-estimate loss. All constants used to define $G_j$ have been fixed before taking $j$ large. For the forward argument fix $x\in G_j$ and write $\angle_i$ for the angle between the two Oseledets lines at $x_i=F_j^i x$. The determinant-one identity gives
+\[
+ \log\frac{\sin\angle_{i+1}}{\sin\angle_i}=D_i^u-D_i^s,
+\]
+so the inverse of the matrix of unit stable and unstable vectors at time $i$ has norm at most $C e^{N\eta |i|}$.
+
+For the forward graph construction, write local maps of $F_j$ in these unit-vector bases, centered at $F_j^ix$. The linear maps are diagonal with signed entries whose absolute values are $e^{-M_i+D_i^s}$ and $e^{M_i-D_i^u}$. Lemma~\ref{lem:reg} gives a ball of radius $c_N\rho e^{-\kappa_1 Ni}$ on which the nonlinear remainder $R_i$ has derivative H\"older bound $C_N e^{N(\eta+\alpha\kappa_1)i}$. To obtain this for $F_j$, compose the $N$ one-step estimates at the intermediate orbit points; their radii are at least a fixed multiple, depending on $N$ and the uniform Lipschitz bound, of the indicated block radius. Thus there is no omitted intermediate-time estimate. All constants here may depend on the fixed measure loss and $N$, but not on $j$.
+
+Use the norm $\|v\|_* =\sup_{i\geq0}e^{\gamma A_i}|v_i|$ on forward sequences, with the parameters chosen above. Since $\kappa_1<\gamma c$, a sufficiently small ball of radius $R$ in this norm lies inside all the local coordinate domains. The Lipschitz bound of $R_i$ on this ball is at most $C_N R^\alpha e^{N(\eta+\alpha\kappa_1)i-\alpha\gamma A_i}$. In the stable variation-of-constants sum from $i=0$ to $n-1$, the weighted kernel is bounded by $C_NR^\alpha$ times
+\[
+ \exp\big(-(1-\gamma)(A_n-A_i)-\alpha\gamma A_i+N(2\eta+\alpha\kappa_1)n\big).
+\]
+In deriving this bound the omitted one-step $M_i$ is bounded by the fixed uniform $C^1$ bound for $F_j$. Since $A_i$ is increasing, the two negative terms together are at most $-\min(1-\gamma,\alpha\gamma)A_n$. The stable sum is uniformly bounded if $2\eta+\alpha\kappa_1<c\min(1-\gamma,\alpha\gamma)$. In the unstable inverse-product sum $i\geq n$, the analogous bound is
+\[
+ C_NR^\alpha\exp\big(-(1+\gamma)(A_i-A_n)-\alpha\gamma A_i+N(2\eta+\alpha\kappa_1)(i+1)\big),
+\]
+which is summable under the same choice. To state the contraction precisely, let $\Phi_s(n,i)$ be the product of stable diagonal entries on the interval $[i,n)$, and for $i\geq n$ let $\Phi_u(n,i+1)$ be the inverse unstable product from $i+1$ back to $n$. In these coordinates put
+\[
+ (\mathcal G_t v)_n=\left(\Phi_s(n,0)t+\sum_{i<n}\Phi_s(n,i+1)R_i^s(v_i),\quad
+                  -\sum_{i\geq n}\Phi_u(n,i+1)R_i^u(v_i)\right).
+\]
+Here $n$ counts blocks, and the target basis at time $i+1$ costs at most $C e^{N\eta(i+1)}$ in the nonlinear bound, with its extra fixed factor absorbed into $C_N$. The estimate $M_i\leq N\log D$ follows from the common derivative bound $D$. The stable product is bounded by $\exp(-(A_n-A_{i+1})+N\eta n)$, and the inverse unstable product by $\exp(-(A_{i+1}-A_n)+N\eta(i+1))$. These are consequences of the initial-run defects in \eqref{eq:cum}; no separate bound on the average defect on arbitrary shorter windows is being assumed. The two displayed kernel estimates follow on multiplying by the sequence weights. Choose the rates with strict inequalities
+\[
+ 2\eta+\alpha\kappa_1<c\min(1-\gamma,\alpha\gamma),\qquad \kappa_1<\gamma c.
+\]
+The stable kernel sum is bounded by $C n e^{-bn}$ for some $b>0$, and the unstable sum by $C\sum_{i\geq n}e^{-bi}$, apart from the common factor $R^\alpha$. The stable homogeneous term in the weighted norm is bounded by $C|t|\exp(-(1-\gamma)A_n+N\eta n)\leq C|t|$. Thus $\mathcal G_t$ maps a common small closed weighted ball into itself for $|t|\leq c'R$, and its Lipschitz constant is at most $C R^\alpha<1/2$. At every intermediate one-step time within a block, the image of the chosen smaller block ball lies in the one-step ball of Lemma~\ref{lem:reg}, using the uniform Lipschitz bound $D^N$ and reducing its initial radius by a fixed factor. The inequality $\kappa_1<\gamma c$ ensures the sequence-ball coordinates fit those balls for every $i$, since $e^{-\gamma A_i}\leq e^{-\gamma Nci}$.
+
+The same two summable kernel bounds give differentiability and a uniform $\alpha$-H\"older bound for the Fr\'echet derivative of the nonlinear part on the weighted ball: if two sequences are $v,w$, then $|v_i-w_i|^\alpha\leq\|v-w\|_*^\alpha e^{-\alpha\gamma A_i}$, and multiplication by a variation of weighted norm one contributes $e^{-\gamma A_i}$. The resulting factor is exactly the one used in the kernel calculation. Taylor's remainder with this uniform bound also proves Fr\'echet differentiability, not just coordinatewise differentiability. The fixed point $v(t)$ therefore depends $C^{1+\alpha}$ on $t$ on a smaller common open interval, by differentiating the contraction equation and inverting $I-D_v\mathcal G_t$ by its Neumann series. The inverse norm is bounded by two; the preceding H\"older difference bound gives a uniform H\"older derivative of $v(t)$. Since $v(0)=0$, $\|v(t)\|_*\leq C|t|$. The stable coordinate at time zero equals $t$. The unit-vector basis at zero has determinant in absolute value bounded below, so the graph parametrization is nondegenerate, also in the $C^1$ limit. This proves uniform size and uniform $C^{1+\alpha}$ control of the stable plaques. In physical coordinates at every one-step time $k\geq0$ their distance to the center orbit is bounded by
+\begin{equation}\label{eq:plaquecontract}
+ d(g_j^k z_j(t),g_j^k x)\leq C|t|e^{-b_0 k},\qquad b_0=\gamma c>0,
+\end{equation}
+with an enlarged fixed constant for the $N-1$ intermediate iterates. The backward argument, applied to the inverse map with the corresponding initial estimates, gives the same conclusion for unstable plaques at negative times. All radii, constants and rates in this paragraph are fixed for the chosen measure loss and independent of $j$. For each fixed $j$, Lemma~\ref{lem:localbranch} applied to $h=g_j$ identifies the graph on any smaller closed parameter interval as a single branch of $W^s_{g_j}(x)$, including its tangent at every point; use the last assertion of that lemma. This does not require a uniform bound on the ordinary Pesin chart radii of $g_j$. The corresponding assertion holds for the unstable graph. The uniform size and regularity estimates here come from the weighted contraction, not from the chart radii in Lemma~\ref{lem:localbranch}.
+
+To finish, we show that for almost every point $x$ of $\Hc_f(p)$ the stable manifold $W^s_f(x)$ has a transverse intersection with $W_f^u(O(p))$ on an arbitrarily short intrinsic arc from $x$. For a Lyapunov regular point $x$ with nonzero exponents let $L(x)\in[0,\infty]$ be the infimum of the intrinsic lengths of compact arcs $J\subset W^s_f(x)$ with one endpoint $x$ and the other a point of $W^s_f(x)\pitchfork W^u_f(O(p))$. We use two facts of Pesin theory, for the Pesin blocks $\Lambda_l$ and the local stable manifolds $W^s_{\mathrm{loc}}(y)$, $y\in\Lambda_l$, of \cite[Section~2.3]{BCS}, which are the local manifolds of Pesin's stable manifold theorem. First, let $x$ have infinitely many forward and infinitely many backward iterates in one block $\Lambda_l$. Then $W^s_f(x)=\bigcup_k f^{-n_k}\big(W^s_{\mathrm{loc}}(f^{n_k}x)\big)$ for every sequence $n_k\to\infty$ with $f^{n_k}x\in\Lambda_l$ \cite[Section~2.3, property~(d)]{BCS}. Such points have full measure in $\Hc_f(p)$: they form an invariant set of full measure for every ergodic measure with one positive and one negative exponent \cite[Section~2.3, property~(f)]{BCS}, and almost every ergodic component of $m$ restricted to $\Hc_f(p)$ is such a measure, because almost every point of $\Hc_f(p)$ has nonzero exponents. Each set in the union is an arc of $W^s_f(x)$ containing $x$. If $J\subset W^s_f(x)$ is a compact arc with endpoints $x$ and $y$, then $y$ lies in one of these arcs; that arc contains $x$, so it contains $J$, and $f^{n_0}J\subset W^s_{\mathrm{loc}}(f^{n_0}x)$ for some return time $n_0$. Second, on local stable manifolds the derivative contracts tangent vectors \cite{BarreiraPesin,Pesin}: $|Df^k v|\leq C(f^{n_0}x)e^{-(\lambda-\varepsilon)k}|v|$ for $v$ tangent to $W^s_{\mathrm{loc}}(f^{n_0}x)$ at any of its points, with $\lambda>0$ the stable exponent. Integrating along $f^{n_0}J$ gives $\operatorname{length}(f^kJ)\leq C(f^{n_0}x)e^{-(\lambda-\varepsilon)(k-n_0)}\operatorname{length}(f^{n_0}J)\to0$. Transverse intersections of $W^s$ with the invariant manifold $W^u_f(O(p))$ are mapped to transverse intersections, so $L(f^kx)\leq\operatorname{length}(f^kJ)$ and $L(f^kx)\to0$ whenever $L(x)<\infty$, which holds for regular points of $\Hc_f(p)$. The function $L$ is Borel. Write $W^u_f(O(p))$ as a countable union of relatively open arcs $A_m$. Fix $n$, $m$ and a Pesin block $\Lambda_l$. For $x$ with $f^nx\in\Lambda_l$ the plaques $f^{-n}W^s_{\mathrm{loc}}(f^nx)$ vary continuously with $x$, and a transverse intersection of such a plaque with the open arc $A_m$ persists, with nearby intrinsic distance to $x$, for nearby $x$ in the same set. Hence the infimum of these intrinsic distances is upper semicontinuous on the closed set $\{x:f^nx\in\Lambda_l\}$; extended by $+\infty$ off it, it is Borel. $L$ is the infimum of these functions over $n$, $m$ and $l$. Now fix $\delta>0$. By Poincar\'e recurrence \cite[Thm.~1.4]{Walters}, $m$-almost every point of $E_\delta=\{x\in\Hc_f(p):L(x)>\delta\}$ returns to $E_\delta$ infinitely often, which is impossible because $L(f^kx)\to0$. Hence $m(E_\delta)=0$ for every $\delta>0$, and $L=0$ almost everywhere on $\Hc_f(p)$. The unstable version follows by applying the same argument to $f^{-1}$. The intersections of the reference manifolds with $\bigcup_{n\in\mathbb Z} f^nK$ are countable: their intersection with $K$ is countable by assumption and the full reference manifolds are invariant. Discard every regular hyperbolic point whose stable (respectively unstable) manifold contains one of these forbidden points. For a fixed forbidden point all such stable manifolds lie in a single global stable leaf (if any exist), by the equivalence relation of exponential forward asymptoticity on a Pesin stable leaf, and similarly backward. Such an immersed curve has area zero. A countable union therefore has area zero. Since $K$ is closed and $O(p)\cap K=\varnothing$, fix $r_0>0$ such that the local unstable manifold $W^u_{r_0}(O(p))$ lies at positive distance from $K$. A chosen intersection point $z\in W^s_f(x)\pitchfork W^u_f(O(p))$ then has a finite backward orbit segment $f^{-i}z$, $0\leq i\leq n_z$, ending in $W^u_{r_0}(O(p))$ and avoiding $K$, and there is a compact arc $I\subset W^u_{r_0}(O(p))$ around $f^{-n_z}z$ whose images $f^iI$, $0\leq i\leq n_z$, lie at positive distance from $K$. Because $r_j\to0$, for large $j$ the maps $g_j$ and $f$ agree on a neighborhood of $\bigcup_{i\leq n_z}f^iI$ and of $O(p)$, so $O(p)$ is a periodic orbit of $g_j$ with the same local unstable manifold, and $g_j^{n_z}I=f^{n_z}I$ is a common reference arc through $z$ in $W^u_{g_j}(O(p))$. The stable case is symmetric.
+
+If the asserted limit fails, take a subsequence along which $m(\Hc_f(p)\setminus\Hc_{g_j}(p))\geq\varepsilon_1>0$. In the preceding construction choose $\varepsilon_0<\varepsilon_1/2$. Restrict $m$ to $(\Hc_f(p)\setminus\Hc_{g_j}(p))\cap G_j$; each restriction has mass at least $\varepsilon_1-\varepsilon_0$. A weak limit of these restrictions has positive mass and is dominated by $m|_{\Hc_f(p)}$. Indeed each restricted measure is dominated by this same fixed finite Borel measure, and domination passes to the limit when tested on nonnegative continuous functions, hence on all Borel sets by regularity. The limit gives full mass to the regular points of $\Hc_f(p)$ having arbitrarily short transverse intersections and whose stable and unstable manifolds contain no forbidden point: the excluded sets are $m$-null, and the limit is dominated by $m|_{\Hc_f(p)}$. Choose a point of its support in this full-mass set. Every open ball about this point has positive limit mass, and hence, by the portmanteau theorem, positive mass for the restricted measures for all sufficiently large indices of the convergent subsequence. Taking balls of radii tending to zero and increasing indices gives lost points converging to this point, and the uniform plaques converge in $C^1$ on a smaller parameter interval. The uniform contraction bound also holds proportionally to the local plaque parameter, by the differentiated fixed-point estimates. Uniform convergence of the maps passes this bound to every fixed forward iterate of the limiting stable plaque and every fixed backward iterate of the unstable plaque. Apply Lemma~\ref{lem:localbranch} to $h=f$ at the limiting regular point $x$ with $b=b_0$. Restrict the parameter intervals so that $C|t|<r_x$. The limiting stable graph lies in the single local stable branch; the limiting unstable graph lies in the corresponding local unstable branch by the backward version. To see that both contain intrinsic neighborhoods, select convergent initial unit frames along the subsequence before extracting the $C^1$ limits. Their limiting bases are invertible by the uniform angle bound, and the relevant coordinate of each graph is its parameter. Hence each limiting graph has nonzero derivative at zero. The local-branch conclusion of Lemma~\ref{lem:localbranch} now gives an open intrinsic subarc through $x$ in each manifold. Choose the arbitrarily short reference intersections inside these open subarcs. The two transverse intersections with preserved reference arcs then persist, contradicting the definition of the lost points. This proves the proposition.
+\end{proof}
+
+Only qualitative convergence of the class measures is used below.
+
+\section{Connecting periodic orbits with small support}\label{sec:connecting}
+\subsection{Protected orbits and the jump region}
+Let $M$ be a compact connected oriented surface with smooth area probability $m$, and let $f$ be a conservative $C^{1+\alpha}$ diffeomorphism, $0<\alpha<1$. Fix a small $C^1$ perturbation budget. Choose the displacement, enlargement and adjacency constants and then the spreading time $\Nc$ as in Section~\ref{subsec:spread}, using Proposition A.3 of \cite{BC}. The elementary perturbation budget is chosen so that their disjoint union is within the prescribed neighborhood.
+
+Assume all periodic orbits of $f$ are nonresonant. We may restrict the jumps to any connected open set $U$ meeting the chosen saddle orbits; take $U=M$ for Theorem~\ref{thm:target}. In the closed case all periodic points are countable: for every $n$, the equation $f^n z-z=0$ (in a local coordinate chart at each solution) has invertible derivative in the point variable, and its zero set is compact and discrete. 
+
+Fix saddles $p,q$ and a finite list of protected saddles and previous homoclinic/heteroclinic orbits. Their union with the periodic limit orbits, including $O(p)$ and $O(q)$, is a compact countable $f$-invariant set $C_{\rm old}$. Choose $U$ to meet both $O(p)$ and $O(q)$. We seek a new transverse intersection $W^u(O(p))\pitchfork W^s(O(q))$ while keeping the old orbit points and their first jets. The case where the connection already exists transversely requires no perturbation. The sets and estimates below apply to distinct saddle orbits with no prescribed new intersection.
+
+\subsection{A chain of paths with disjoint iterates}
+Choose nonperiodic $x\in W_f^u(O(p))$ and $y\in W_f^s(O(q))$ on distinct $f$-orbits, disjoint from $C_{\rm old}$, with $f(x),y\in U$. Such points can be chosen on small unstable and stable arcs near a saddle iterate in $U$; only countably many points of those arcs are excluded. Put
+\[
+ C_{\rm prot}=C_{\rm old}\cup\{f^{-j}x:j\geq0\}\cup\{f^{\Nc+1+j}y:j\geq0\}.
+\]
+This set is compact, as the two added tails accumulate only on their saddles. Define
+\[
+ U_* = U\setminus\left(\Sigma_{2\Nc}\cup\bigcup_{i=0}^{\Nc}f^{-i}(C_{\rm prot})\right),
+\]
+where $\Sigma_{2\Nc}$ is the set of points of period at most $2\Nc$. The endpoints $a=f(x)$ and $b=y$ lie in $U_*$. Indeed, none of $f^{i+1}x$ and $f^i y$, $0\leq i\leq \Nc$, is in the protected tails, by nonperiodicity and the distinct-orbit choice; none belongs to $C_{\rm old}$ either, since that set is $f$-invariant and $x,y\notin C_{\rm old}$. The removed set is relatively closed and countable in $U$. Thus $U_*$ is open and path connected. Indeed, removing a relatively closed countable set from a connected open subset of a surface does not disconnect it. To see the path assertion, use a finite chain of overlapping coordinate disks along a path in $U$ and choose intermediate points away from the countable set. Inside each convex coordinate disk, join any two allowed points by two segments through a third point chosen outside the countably many lines through an endpoint and a forbidden point.
+
+\begin{proposition}[Relative disjoint paths]\label{prop:paths}
+There is a finite chain from $a$ to $b$ made of geometric jumps along compact smooth embedded arcs $\gamma_i\subset U_*$ and true forward orbit segments between consecutive arcs. Each arc lies in a perturbation chart of the connecting construction. All sets
+\[
+ f^j(\gamma_i),\qquad 0\leq j\leq \Nc,
+\]
+are pairwise disjoint. Moreover the union $K$ of these sets meets the stable and unstable manifolds of all the finitely many reference saddles in at most countably many points. The true orbit segments and the arcs can be fixed independently of the tube width $r$ used below.
+\end{proposition}
+\begin{proof}
+\textit{Initial chain.} At every point of $U_*$ choose a small chart domain whose closure is contained in $U_*$, lies in a connecting chart, and has disjoint images through time $2\Nc$. Subdivide a compact path from $a$ to $b$ finely enough to make each subarc lie in one such domain. At each intermediate subdivision point choose a nearby nonperiodic recurrent point and one of its returns after more than $2\Nc+1$ steps, arbitrarily close to the same subdivision point. Choose different orbits for different such points, avoiding also the endpoint orbits. Recurrence with respect to area, full support, and the countability of periodic points in $U$ ensure these choices. Join the prescribed endpoints in the corresponding small chart domains by smooth embedded arcs. The resulting geometric chain has the required true orbit segments. Each segment of the geometric chain alternates a path used as a jump in its own chart with a genuine forward orbit segment. All of these data are fixed before $r$ is chosen. Every path is disjoint from its iterates through $2\Nc$. Endpoints of distinct paths are not related by an iterate of absolute value at most $\Nc$ (the only same-orbit pairs are joined by the long true orbit segments).
+
+\textit{Remove intersections.} Two different paths $A=\gamma_i$ and $B=\gamma_j$, $i<j$, conflict if $A\cap f^{-l}B\ne\varnothing$ for some $|l|\leq \Nc$. Perturb the finitely many paths slightly, fixing their endpoints, so that crossings occur in the interiors and are transverse. No bounded-time relation between endpoints forces an endpoint crossing. The usual transversality argument in coordinate disks applies to the $C^1$ embedded arcs $f^l\gamma_i$; in particular the variation of one arc is independent of the other. Already disjoint compact pairs stay disjoint under sufficiently small perturbations.
+
+Orient each path from its entering endpoint to its exiting endpoint. Take the first point $z$ along $A$ that meets any of the arcs $f^{-l}B$, $|l|\leq \Nc$. The value of $l$ is unique, because $B$ lies in a domain disjoint from its first $2\Nc$ iterates. Cut $A$ at $z$ and keep its initial part $A^-$; cut $B$ at $f^l z$ and keep its terminal part $B^+$. After this cut the only intersection between these parts under shifts $|l'|\leq \Nc$ is the endpoint intersection corresponding to $l'=l$.
+
+Choose a small disk about $f^l z$, and its pullback by $f^l$ about $z$. These disks can be chosen so that the modifications of the two base arcs stay inside their original allowed chart domains. The disk at $f^l z$ contains the two remaining arc ends; no other shift of this pair meets away from the single contact, so the disks may be chosen small enough to retain all those separations. In the disk, the image of $A^-$ enters from one boundary point and $B^+$ leaves at another. Choose a recurrent nonperiodic point $z'$ sufficiently close to $z$, on an orbit different from all the currently used endpoint orbits. Choose a return time $t>3\Nc+1$ such that $f^t z'$ is sufficiently close to $z'$. Then $f^{t+l}z'$ is close to $f^l z$, $t+l>2\Nc+1$, and $f^{t+l}z'\ne f^l z'$.
+
+Replace the two arc ends inside the disk by disjoint arcs from the two original boundary points to the two distinct interior points $f^l z'$ and $f^{t+l}z'$, respectively. Such arcs exist: an embedded arc from a boundary point to an interior point of a disk does not separate its complement, and can be chosen to avoid the other prescribed point. Pull the first arc back by $f^l$. Approximate smoothly, fixing endpoints and preserving the strict separations. This gives two new paths with an actual orbit segment of length $t+l$ between them. This works for negative $l$ as well as positive $l$. Discard the intervening paths and orbit segments. The initial endpoint of $A$ and the final endpoint of $B$ have not changed. All previously disjoint pairs among the retained paths remain disjoint by compactness, since the alterations can be arbitrarily small near the cut points. The chosen conflict has disappeared. Generic arbitrarily small adjustments fixing endpoints restore transversality for the other retained pairs. The new endpoints belong to a new nonperiodic orbit different from every other endpoint orbit, with a flight of length $t+l>2\Nc+1$, so they cannot force any new endpoint intersection under shifts of absolute value at most $\Nc$. The number of conflicting pairs among the remaining paths strictly decreases. Repeating gives a finite chain with all levels through the exit level disjoint. The construction is the local cutting and recurrence argument of Crovisier~\cite[Proposition IV.5]{C}, with the additional open-set and signed-shift conditions imposed throughout.
+
+\textit{Reference manifolds.} For the resulting finite paths, use arbitrarily small smooth perturbations relative to their endpoints to make each path transverse on its interior to the countably many compact immersed arcs covering the stable and unstable manifolds of the reference saddles. This is a countable intersection of dense open transversality conditions on compact subintervals of the path interiors; local finite-dimensional translations of a path and Sard's theorem give density for each $C^1$ reference arc. Avoidance of endpoints of the reference arcs may be included. Use Baire's theorem in the space of smooth paths with fixed endpoints. Compact separation of the tower images and containment in $U_*$ are open conditions and so are preserved. Each intersection set in a path interior is countable, and endpoints add finitely many points. The level images inherit this property because the reference stable and unstable manifolds of full saddle orbits are invariant. This proves the proposition.
+\end{proof}
+
+\subsection{Buffered tiles and spreading constants}\label{subsec:spread}
+We need only the finite spreading-sequence statement of Bonatti--Crovisier, Proposition A.3, and their general metric regrouping lemma, Proposition A.9 \cite{BC}. Fix the elementary $C^1$ perturbation budget. There are constants $\lambda_{\rm move}>1$ and $d_*>0$ such that for points $x,y$ with $d=\dist(x,y)<d_*$, $d>0$, a smooth conservative map sends $x$ to $y$, equals the identity outside $B_M(x,\lambda_{\rm move} d)$, and has the prescribed $C^1$ bound. To see this, choose a finite smooth area atlas with relatively compact smaller domains covering $M$. The chart and inverse Lipschitz constants are bounded by one constant $L\geq1$. Take $\lambda_{\rm move}$ large and then $d_*$ small enough that the relevant metric balls lie in one of the chart domains. In its area coordinates the displacement vector $w$ has norm at most $Ld$. A linear Hamiltonian with constant vector field $w$, cut off in a disk of radius $s=\lambda_{\rm move} d/(2L)$ about the input, is unchanged along the segment from the input to the output when $\lambda_{\rm move}>8L^2$. Its time-one map realizes the translation. The vector field has derivative bounded by $C|w|/s$ and derivative H\"older seminorm bounded by $C|w|s^{-1-\alpha}$. Thus the derivative of the time-one map differs from the identity by at most $C/\lambda_{\rm move}$ in the fixed charts, and its H\"older seminorm is at most $C s^{-\alpha}$, with uniform constants. Decreasing $d_*$ also controls the changes of the coordinate derivatives in the native metric. The support disk lies compactly inside $B_M(x,\lambda_{\rm move} d)$. A zero-displacement move is the identity. In what follows the enlarged tile images are required to have diameter less than $d_*$; this will hold in the thin-tube application.
+
+\begin{lemma}[Buffered tiles]\label{lem:bufferedtiles}
+Let $U$ be a bounded open set in a coordinate plane. Consider the maximal dyadic squares $C$ for which $\overline{5C}\subset U$, where the dilation is about the center. These squares cover $U$ (using their closures at grid boundaries) and have pairwise disjoint interiors. There is an absolute integer $D$ bounding the number of their $1.2$-enlargements that meet any given $1.2$-enlargement, including itself. If a compact curve lies in $U$ at distance at least $cr$ from its complement, all tiles containing points at distance at most $cr/2$ from the curve have side length at least $c' r$, with $c'>0$ independent of $r$.
+\end{lemma}
+\begin{proof}
+Use the maximum norm in the coordinate plane. Every point of $U$ lies in an admissible small dyadic square, and maximal squares exist since $U$ is bounded. Their interiors are disjoint by the nesting property of dyadic squares. For a maximal square of side $l$ with center $p$, the distance $d(p,U^c)$ is between $2.5l$ and $5.5l$: the lower bound follows from admissibility, and the upper bound from the failure of admissibility for its parent, whose center differs from $p$ by at most $l/2$. If the $1.2$-enlargements of squares with sides $l,l'$ meet, their centers are at distance at most $0.6(l+l')$. Using that the distance to $U^c$ is one-Lipschitz gives $2.5l\leq5.5l'+0.6(l+l')$, and symmetrically. Thus their side lengths are comparable by an absolute factor. Packing their disjoint interiors within a square of side a fixed multiple of $l$ gives the asserted bound $D$. If $z\in C$ is within $cr/2$ of the indicated curve, then $cr/2\leq d(z,U^c)\leq6l$, giving the last assertion.
+\end{proof}
+
+For a perturbation base $U_r$ use the tiling of Lemma~\ref{lem:bufferedtiles}. Take $\epsilon_1,\epsilon_2>0$ with $(1+\epsilon_1)(1+2\epsilon_2)<1.2$. The pair label of a passage will be a square $C$ for which both points belong to $C'=(1+\epsilon_1)C$. We need the spreading sequences for $C'$ with an outer containment in $(1+2\epsilon_2)C'$. Choose the displacement parameter $\eta$, with $K_*=1/\eta$ fixed before the spreading time so that
+\[
+ K_*>(6\lambda_{\rm move} D_{\rm adj})^{D_{\rm adj}+1},\qquad D_{\rm adj}\geq D+1.
+\]
+Choose $\lambda_{\rm move}$ first, then $D_{\rm adj}$, and finally $\eta$ small enough for the displayed inequality. The next lemma specifies the common spreading time $\Nc$ and the charts. The complete thin-domain towers will have disjoint closures, by Proposition~\ref{prop:paths}, applied after these constants have been fixed. The spreading charts supplied by Proposition A.3 may be replaced by smooth charts, with a uniform margin on the perturbation balls. We make this transfer explicit.
+
+\begin{lemma}[Chart transfer for spreading]\label{lem:charttransfer}
+Fix the displacement constant $K_*^{-1}$ as above and a target enlargement $\epsilon_2>0$. One can choose the spreading time $\Nc$ and a finite family of smooth charts on smaller neighborhoods such that for any cube $D$ in one of these charts whose enlarged cube $(1+2\epsilon_2)D$ has disjoint iterates through time $\Nc$, and any two points $a,b\in D$, there is a sequence $a_0,\ldots,a_\Nc\in (1+\epsilon_2)D$, with $a_0=a$, $a_\Nc=b$, satisfying
+\[
+ B_M(f^t a_t,K_*\, d(f^t a_t,f^t a_{t+1}))
+ \subset f^t((1+2\epsilon_2)D),\qquad 0\leq t<\Nc.
+\]
+All cubes are taken with the enlargements inside the chosen coordinate neighborhoods.
+\end{lemma}
+\begin{proof}
+Request Proposition A.3 with enlargement $\epsilon_0<\epsilon_2/4$, and the already fixed displacement parameter $\eta$. This fixes the common time $\Nc$ and the original charts. Proposition A.3 applies to every cube in one of its charts disjoint from its first $\Nc$ iterates, with the stated chart enlargements contained in the chart, without a lower bound on the cube size. Thus $\Nc$, $K_*$ and $\lambda_{\rm move}$, fixed before $r$, serve for arbitrarily small cubes. Choose smaller chart neighborhoods; in each, a smooth chart $\psi$ can be chosen so that the derivative of the transition $\Phi=\varphi\circ\psi^{-1}$ from smooth to original coordinates differs from identity in the max-norm operator norm by at most $\omega$, with $\omega>0$ arbitrarily small. This follows either by $C^1$ approximation of the original chart on a smaller neighborhood, or by taking a smooth chart and aligning its derivative at the center, then shrinking the neighborhood. No area-coordinate condition on the connecting chart is needed; elementary perturbations are performed in the fixed smooth area atlas.
+
+For a smooth-coordinate cube $D$ of side $s$ centered at $c$, let $D_0$ be the cube in original coordinates centered at $\Phi(c)$ of side $(1+\omega)s$. The fundamental theorem of calculus gives $\Phi(D)\subset D_0$, uniformly for all such cubes including arbitrarily small ones. The image under $\Phi$ of each concentric enlarged cube contains the original-coordinate cube of relative side $(1-\omega)$ times that enlargement: apply the degree argument on the cube boundary to $\Phi(c+v)-\Phi(c)$, which differs from $v$ by at most $\omega|v|_\infty$. Choose $\omega$ so that
+\[
+ \frac{(1+\omega)(1+\epsilon_0)}{1-\omega}<1+\epsilon_2,
+ \qquad
+ \frac{(1+\omega)(1+2\epsilon_0)}{1-\omega}<1+2\epsilon_2.
+\]
+It follows that the physical cubes satisfy $D\subset D_0$, $(1+\epsilon_0)D_0\subset(1+\epsilon_2)D$, and $(1+2\epsilon_0)D_0\subset(1+2\epsilon_2)D$; here each dilation is in its respective chart. All cubes are taken in smaller neighborhoods with the indicated enlargements still in the chart. By hypothesis the complete tower of the enlarged cube is disjoint. Hence $D_0$ and its first $\Nc$ iterates are disjoint, as required by A.3. Apply A.3 to $D_0$ with the two prescribed physical points. In A.3 the displacement $\dist(f^t a_t,f^t a_{t+1})$ is less than $\eta$ times the distance from $f^t((1+\epsilon_0)D_0)$ to the complement of $f^t((1+2\epsilon_0)D_0)$. Both are distances on $M$, not coordinate distances. As $K_*=1/\eta$ and $a_t\in(1+\epsilon_0)D_0$, the ball of radius $K_*\dist(f^t a_t,f^t a_{t+1})$ centered at $f^t a_t$ lies in $f^t((1+2\epsilon_0)D_0)$. Its sequence lies in $(1+\epsilon_2)D$, and its displacement-$K_*$ balls lie in $f^t((1+2\epsilon_0)D_0)\subset f^t((1+2\epsilon_2)D)$ for each $t$. This containment is the exact input needed for Proposition A.9. We need not estimate the ratio of the two different boundary gaps after transferring charts. Hence there is no choice of a small displacement constant depending on the smallest tile or on the already chosen $\Nc$. The original displacement budget, common spreading time and bounded adjacency of the smooth-coordinate tiles are all retained. All charts used in this fixed finite family are bi-Lipschitz with fixed constants.
+\end{proof}
+
+
+\subsection{Complete passages and their replacement}
+
+We distinguish an abstract sequence of points from its realization by a perturbed diffeomorphism. Fix pairwise disjoint complete towers
+\[
+ U_{i,t}=f^t(U_i),\qquad i=1,\ldots,k,\quad 0\leq t\leq \Nc,
+\]
+with bases $U_i=U_{i,0}$. All perturbations of the identity will be supported in the union of the open levels $t<\Nc$. The exit level $U_{i,\Nc}$ is included in the disjointness requirement, but is not a perturbation domain.
+
+A finite pseudo-orbit is written as a word of points $z_0,\ldots,z_L$, with both endpoints outside all complete towers. An edge is either genuine ($z_{j+1}=f(z_j)$), or is a base jump: for some $i$, $z_j,y\in U_i$ and $z_{j+1}=f(y)$. Each genuine base entry is included among the passages, with $y=z_j$. A passage of tower $i$ is the consecutive subword
+\[
+ x,\ f(y),\ \ldots,\ f^\Nc(y),\qquad x,y\in U_i.
+\]
+The pair $(x,y)$ labels its prescribed entry and exit; the exit point itself is $f^\Nc(y)$. We require a common buffered tile $C'=(1+\epsilon_1)C$ for $x,y$. For an ordinary passage such a tile exists since the tiling covers the base. For a passage already realized by elementary moves, its intermediate points may instead be any points of $U_{i,t}$, $1\leq t<\Nc$; its first point and exit remain specified. In that case we keep, as part of the word, the elementary moves realizing its edges. A zero-displacement edge uses the identity and its input is still recorded.
+
+\begin{lemma}[Passage decomposition and block replacement]\label{lem:passageblock}
+In an initial pseudo-orbit as above, every occurrence of a tower level belongs to exactly one complete passage; these passages occupy disjoint intervals of vertices. Outside these intervals the connecting edges are genuine. Suppose a word has this decomposition, some of its passages have already been realized, and fix a tower $i$ not yet realized. Enumerate its occurrences in chronological order. Partition this list into consecutive nonempty groups. Replace the portion of the word from the entry of the first occurrence in each group to the exit of its last occurrence by one new passage in tower $i$ with these same two endpoints. Then:
+\begin{enumerate}
+\item every passage in another tower is either retained in its entirety or deleted in its entirety, with no change in any retained passage or its tile label;
+\item all edges between the resulting passages remain genuine, and all tower-level occurrences again belong to complete passages;
+\item the number of edges and the number of occurrences in each other tower do not increase. The first and last points of the word are unchanged.
+\end{enumerate}
+If an already realized passage is deleted, its assigned elementary moves can be discarded. This preserves the realization of every retained passage, provided that, in its tower, the assigned supports are disjoint and do not contain any input point of a different assigned move or of a retained identity edge.
+\end{lemma}
+\begin{proof}
+First consider an occurrence of a point at level $t>0$. If the preceding edge is genuine, its predecessor is in level $t-1$ of the same tower, by invertibility and $f(U_{i,t-1})=U_{i,t}$. If it is a base jump, its endpoint is in level $1$ of the tower in which that jump starts; disjointness therefore forces $t=1$ and the same tower. A word cannot start inside a tower. Tracing backward gives its base entry. From that base, the next step is $f(y)$ for a $y$ in the base; while in levels $1,\ldots,\Nc-1$ the steps must be genuine, since these levels are not bases of any tower. The word cannot end there. Thus the passage continues through level $\Nc$. Distinct passages cannot share a vertex: the level determines its position in the passage, and all the levels are disjoint. Conversely a point in any base starts such a passage. This proves the initial decomposition, including ordinary visits. A genuine edge may connect an exit immediately to another base; we do not require a point outside the towers in between.
+
+For a group of occurrences of tower $i$, the deletion interval starts and ends at vertices in that tower. If a passage in another tower met this interval but were not wholly contained in it, one of those boundary vertices would lie in that other passage. This contradicts disjointness of the towers. Thus no other passage is cut. The replacement inserts only vertices in tower $i$, once in each level, and leaves both boundary vertices fixed. In particular the incoming edge of the first occurrence and the outgoing edge of the last occurrence are exactly the old edges. They are genuine. Different groups have disjoint deletion intervals, so all these substitutions can be made simultaneously. Every outside edge retained from the old word remains genuine, and the decomposition is again valid. Each interval has at least $\Nc$ edges and is replaced by exactly $\Nc$ edges. The endpoints of the word lie outside the towers and are never deleted. This proves all three assertions.
+
+For the last assertion, the prescribed realization of a retained passage uses only its own assigned moves, and their supports are disjoint from every other recorded input, including identity inputs. Removing the moves of a deleted passage therefore cannot alter any retained edge. The remaining move supports are still pairwise disjoint.
+\end{proof}
+
+\subsection{Realization within a single tower}
+
+The numerical constants and charts in this subsection are those of Lemmas~\ref{lem:bufferedtiles} and \ref{lem:charttransfer}.
+
+\begin{lemma}[One-tower selection]\label{lem:onetower}
+Let $U$ be a base with its complete tower and buffered tiling as above. Assume that for every tile $C$ used by the list, its enlarged images satisfy
+\[
+ \operatorname{diam} f^t((1+2\epsilon_2)C')<d_*\qquad(0\leq t<\Nc),
+ \quad C'=(1+\epsilon_1)C,
+\]
+where $d_*$ is the displacement threshold fixed at the start of Section~\ref{subsec:spread}. Given a finite ordered list of passage pairs $(x_i,y_i)$ in $U$, with a common buffered tile assigned to each pair, one can partition the list into consecutive nonempty groups, and realize for every group one passage from its first entry to $f^\Nc$ of its last exit label. The realized passages all use the same map $fP$. The map $P$ is a product of disjointly supported elementary conservative moves in the levels $0,\ldots,\Nc-1$ of that tower. There are at most $\Nc$ such moves per group; every input of a realized passage lies outside the supports assigned to all other inputs, even when its own move is the identity.
+\end{lemma}
+\begin{proof}
+First make the tile selection. Begin at the first unused index, retain its entry, and retain the exit of the last occurrence of its tile among all remaining indices. Delete all intervening occurrences. Begin again at the next unused index. This gives consecutive groups of the original list and a list of pairs with distinct tile labels. Both endpoints of each new pair still lie in the buffered enlargement of its tile. This is the first selection of Lemma A.7 of \cite{BC}. In the following calculation index this shortened list by $n=0,\ldots,m$, and denote its pairs by $(a^n_0,a^n_\Nc)$.
+
+By Lemma~\ref{lem:charttransfer}, choose a spreading sequence $a^n_0,\ldots,a^n_\Nc$ in $(1+\epsilon_2)C_n'$. For $0\leq t<\Nc$ set
+\[
+ X_{n,t}=f^t a^n_t,\qquad Y_{n,t}=f^t a^n_{t+1},\qquad
+ d_{n,t}=d(X_{n,t},Y_{n,t}).
+\]
+For a nonzero displacement put $r_{n,t}=d_{n,t}$. At a zero displacement choose a sufficiently small positive $r_{n,t}$ so that the following containment also holds:
+\[
+ B_M(X_{n,t},K_* r_{n,t})\subset f^t((1+2\epsilon_2)C_n').
+\]
+All $r_{n,t}$ dominate the respective actual displacements. The large balls can meet only at the same level; there, pulling back by $f^t$ shows that their tile enlargements meet. By the distinct labels, Lemma~\ref{lem:bufferedtiles} and the choice $(1+\epsilon_1)(1+2\epsilon_2)<1.2$, each large ball meets at most $D_{\rm adj}$ of the indexed large balls, including itself.
+
+Apply Proposition A.9 of \cite{BC} to these centers and radii. Its numerical hypothesis $K_*>(6\lambda_{\rm move} D_{\rm adj})^{D_{\rm adj}+1}$ was imposed before choosing $\Nc$. It partitions the indices into clusters $E$ such that the sets
+\[
+ V_E=\bigcup_{(n,t)\in E}B_M(X_{n,t},\lambda_{\rm move}\Delta_E),\qquad
+ \Delta_E=\operatorname{diam}\{X_{n,t}:(n,t)\in E\}
+             +\max_{(n,t)\in E}r_{n,t},
+\]
+are pairwise disjoint, and each is contained in one of the original enlarged balls of the cluster. Hence each cluster is contained in a single level and its set $V_E$ has diameter less than $d_*$, because it is contained in an enlarged tile image. Repeated centers cause no difficulty: the hypothesis counts indices, and the proof of Proposition A.9 partitions the index set using ball intersections. We use that indexed formulation throughout.
+
+For the second selection, start at index $n=0$ and level $t=0$. At level $t<\Nc$ let $n'$ be the largest index with $(n',t)$ in the cluster of $(n,t)$. In particular $n'\geq n$. Prescribe the elementary move from $X_{n,t}$ to $Y_{n',t}$. Both points belong to $V_E$: the target is within $r_{n',t}$ of its cluster center. Thus their distance is less than $d_*$, and it is at most $\Delta_E$ by the triangle inequality. The elementary move is defined by the small-displacement construction above. Its support ball is contained in $B_M(X_{n,t},\lambda_{\rm move}\Delta_E)\subset V_E$. If the displacement is zero use the identity. Applying $f$ then takes the point to $f^{t+1}a^{n'}_{t+1}$. Replace the current index by $n'$ and advance the level. On reaching level $\Nc$ the exit label is $a^n_\Nc$ with the final current index $n$. If $n<m$, start the next passage at level zero of index $n+1$; otherwise stop.
+
+The current index never decreases, and between passages it increases strictly. The selected passages therefore represent consecutive groups of the shortened list, with first entry and last exit label unchanged. Each cluster is used at most once: when it is used at level $t$ we advance to its last index, and the next visit to level $t$ occurs at a strictly larger index. Every recorded input belongs to the cluster used for that edge. Even a recorded input for which the displacement is zero lies in its own cluster and outside all the other cluster sets. Thus the elementary supports are disjoint and cannot interfere with any other prescribed input. The exit vertices are in level $\Nc$, outside all supports. The composition $P$ of all these elementary maps consequently realizes each prescribed sequence of $\Nc$ steps under $fP$. The partition of the shortened list into consecutive groups induces such a partition of the original list, by merging the consecutive groups of the first selection. This proves the lemma. The selection is the level-by-level construction of Appendix A.4 of \cite{BC}.
+\end{proof}
+
+\subsection{Realization in all the towers}
+\begin{proposition}[Direct tiled realization]\label{prop:tile}
+Suppose a pseudo-orbit of length $L$ has endpoints outside the complete towers and its base jumps have common buffered tiles as above. Assume that all enlarged tile images used by its passages, including ordinary passages, have diameter less than $d_*$ at levels $0,\ldots,\Nc-1$, as required in Lemma~\ref{lem:onetower}. Then there is a conservative map $fP$ realizing a true orbit between the same endpoints, of length at most $L$. The map $P$ is a product of at most $\Nc L$ elementary moves with pairwise disjoint supports in levels $0,\ldots,\Nc-1$ of these towers. The moves have the uniform $C^1$ budget and the scaled H\"older estimate described above.
+\end{proposition}
+\begin{proof}
+Decompose the initial word by Lemma~\ref{lem:passageblock}. In particular, all ordinary passages are recorded. Order the finitely many towers. Maintain inductively the following data after treating the first $j$ towers:
+\begin{enumerate}
+\item a word with the same endpoints and no greater length than the initial word, decomposed into complete passages and genuine connecting edges;
+\item for an untreated tower, the passage pairs are an unchanged ordered sublist of its original pairs, with their tile labels;
+\item for a treated tower, the passages have assigned elementary moves realizing their internal edges. These supports are disjoint within that tower and avoid every other recorded input, including the inputs of identity edges. No move is assigned to a deleted passage.
+\end{enumerate}
+For $j=0$ these assertions follow from the passage decomposition. Suppose they hold and consider tower $j+1$. Apply Lemma~\ref{lem:onetower} to its current list of passage pairs (if the list is empty there is nothing to do). It gives consecutive groups of occurrences and one realized passage for each group. Substitute them into the current word by Lemma~\ref{lem:passageblock}. All passages in other towers are either wholly deleted or wholly retained. For previously treated towers discard exactly the moves of the deleted passages. The last assertion of Lemma~\ref{lem:passageblock} ensures that the retained moves still realize their edges. The new moves are supported in tower $j+1$ and therefore disjoint from all previous move supports. Lemma~\ref{lem:onetower} gives the required noninterference of the new moves with the other recorded inputs. No new visit to an untreated tower was inserted. The genuine connecting edges, including the incoming and outgoing edges at all replacement intervals, are unchanged. This proves the induction.
+
+At termination, let $P$ be the product of all retained elementary moves. The disjoint supports and the noninterference property give $fP(z_a)=z_{a+1}$ on every internal edge of every retained passage, where $z_a$ denotes the point at index $a$ of the final word. All other edges are genuine and their initial points lie outside the perturbation levels (or at an exit level); hence the same equality holds there. Thus the final word is an actual orbit of $fP$. The endpoints and length bound follow from the induction. Each surviving passage uses at most $\Nc$ moves, and the total number of passages never increases. Initially it is at most $L$, proving the count. Uniform $C^1$ control follows from disjoint supports; the scaled $C^{1+\alpha}$ bounds are those of the individual moves. In particular the number estimate does not involve the minimum support radius.
+\end{proof}
+
+\subsection{Support and length estimates}
+Let $U_{i,r}$ be smooth tubular neighborhoods of width comparable to $r$ of the fixed paths of Proposition~\ref{prop:paths}. For small $r$ the closures of $f^t U_{i,r}$, for all paths $i$ and $0\leq t\leq \Nc$, are pairwise disjoint and avoid the protected set $C_{\rm prot}$. Indeed the compact union $K$ of the iterated arcs is disjoint from the compact $C_{\rm prot}$, by the definition of $U_*$. Its distance from $C_{\rm prot}$ is positive; the finitely many iterates of the tubes lie in an $O(r)$-neighborhood of $K$. Thus for small $r$ the closures of all perturbation domains are at positive distance from $C_{\rm prot}$. Put $B_r=\bigcup_i\bigcup_{t=0}^{\Nc-1} f^t U_{i,r}$. Then
+\[
+ cr^2\leq b_r=m(B_r)\leq Cr,\qquad m(N_h(\partial B_r))\leq Ch\quad(0<h<1).
+\]
+Indeed the boundary of $B_r$ consists of at most $\Nc$ times the number of paths closed curves, the images under $f^t$, $t<\Nc$, of the tube boundaries. Each has length at most $C$, with $C$ independent of $r$; the fixed Lipschitz constant of the iterates $f^t$ enters $C$. On $M$ a rectifiable curve of length $l$ has an $h$-neighborhood of area at most $C(hl+h^2)$ for $0<h<1$, and this gives the second bound. For any tile $C$ in $U_{i,r}$ with side length $l$, the square $5C$ lies in $U_{i,r}$. A fixed compact smooth embedded arc has a tubular coordinate neighborhood (extend the arc slightly at its endpoints); the tube of width comparable to $r$ lies in the strip of normal coordinate of absolute value $\leq Cr$. The distance from any point in the tube to its complement is at most $Cr$, by moving in the normal coordinate, and the fixed chart comparisons preserve this estimate. Since the center of $5C$ is at coordinate distance at least $5l/2$ from the complement of $U_{i,r}$, we get $l\leq Cr$. Thus the diameters of its buffered enlargements and their finitely many iterates are at most $Cr$, uniformly over all tiles, including tiles used by ordinary passages. In particular the move supports lie in the $O(r)$-neighborhood of $K=\bigcup_{i,0\leq t\leq\Nc} f^t\gamma_i$ required in Lemma~\ref{lem:reg}. Take $r$ sufficiently small that these diameters are less than $d_*$. This verifies the displacement hypothesis of Proposition~\ref{prop:tile}. Let $\Lambda_{\rm ch}\geq1$ bound the Lipschitz constants of the finitely many tiling charts from the metric distance to the coordinate maximum norm on their domains. The tubes may be chosen so that the coordinate distance of each central arc from the complement of its tube is at least $c_{\rm tub}r$, for a fixed $c_{\rm tub}>0$. First put $c_1=c_{\rm tub}/12$, and then fix $c_0>0$ with
+\[
+ c_0\leq\min\left\{\frac{c_{\rm tub}}{2\Lambda_{\rm ch}},\,
+                  \frac{\epsilon_1c_1}{6\Lambda_{\rm ch}}\right\}.
+\]
+Cover each central arc by a chain of $O(r^{-1})$ disks of radius $c_0r$ centered on the arc, with consecutive centers at distance at most $c_0r$, starting and ending at the arc endpoints. A point in any of these disks is at coordinate distance at most $\Lambda_{\rm ch}c_0r\leq c_{\rm tub}r/2$ from the arc. By Lemma~\ref{lem:bufferedtiles}, each tile containing it has side length at least $c_1r$. For any two points in consecutive disks, their metric distance is at most $3c_0r$, hence their coordinate distance is at most
+\[
+ 3\Lambda_{\rm ch}c_0r\leq\epsilon_1c_1r/2.
+\]
+If the first point lies in a tile $C$ of side $l\geq c_1r$, the second lies in $(1+\epsilon_1)C$. The same estimate applies to the jumps from and to the prescribed endpoints. Thus every prescribed jump has a common buffered tile, with $c_1$ fixed before $c_0$. For each disk $D$ in the chain with area $v\geq cr^2$ there is a point $z\in D$ and a return time $1\leq n\leq\lfloor1/v\rfloor+1$ with $f^n z\in D$: if every intersection of $D$ with $f^{-n}D$ in that range had measure zero, the first $\lfloor1/v\rfloor+2$ images of $D$ would be disjoint modulo zero, contradicting their total area. We may take $z$ in an intersection of positive area. Choose a returning point and insert its true orbit segment. The resulting pseudo-orbit has length $L=O(r^{-3})$, including the fixed finite inter-arc segments. Start at $x$ on the protected incoming tail. Its first genuine step is $x\mapsto f(x)=a$, the first base endpoint. In the geometric chain a jump from $a_i$ to $b_i$ means that the next input in the precomposition convention is $a_i$, and the next physical image is $f(b_i)$; record the passage $(a_i,b_i)$, not an additional unit of physical time for the formal jump. Between successive jumps, use the chosen genuine returning segments. Each time a jump lands at a base point, the following $\Nc$ physical steps along its unperturbed orbit form a complete passage, since the full towers through level $\Nc$ are disjoint. Indeed the recurrent segment in a base disk cannot return to the same base within $\Nc$ steps; if it next reaches another base earlier than $\Nc$ it would contradict disjointness of the complete towers. The same argument applies to the fixed inter-arc true segments. At the last formal jump to $y$ append the $\Nc+1$ genuine steps $f(y),\ldots,f^{\Nc+1}(y)$. Both prescribed physical endpoints $x$ and $f^{\Nc+1}(y)$ lie in $C_{\rm prot}$ and outside the complete towers. By Lemma~\ref{lem:passageblock}, this word decomposes into complete passages, including every ordinary passage. No visit to a level at which a move may act is omitted from the decomposition. The length of the initial orbit with jumps is bounded by the sum of the true segment lengths plus $\Nc+2$; the elementary selection therefore preserves the endpoints with length $O(r^{-3})$. This gives the complete-passage convention used in Proposition~\ref{prop:tile}, without requiring the intermediate iterates of $y$ to avoid its own tower.
+
+Proposition~\ref{prop:tile} supplies the required polynomial count and the exact connecting endpoints. The connecting orbit meets $B_r$ at at most $L+1$ points; its two infinite tails avoid $B_r$. The realized orbit is nonperiodic: its full backward and forward tails agree with the prescribed nonperiodic saddle tails. Consequently it has no repeated point. The first unperturbed step from $x$ enters the first base, so an interior point is available for the transverse correction. If necessary, a separate arbitrarily small area-preserving rotation fixing an input point of its finite orbit segment makes the connection transverse: the incoming unstable tangent is determined by the previous derivatives, whereas the stable tangent at the input is pulled back by the modified derivative. Since the stable and unstable directions are lines, arbitrarily small rotation angles avoid their coincidence. Take a nonzero rotation angle of magnitude $O(s^\alpha)$ on a disk of radius $s$ centered at this input, contained in $B_r$ and disjoint from the other points of the new connecting orbit in $B_r$ and all previously protected points. There are only finitely many new orbit points in $B_r$, so such an $s$ exists. The flow of a cutoff quadratic Hamiltonian realizes this rotation at the center with uniformly bounded $C^{1+\alpha}$ norm. Denote this rotation by $\Theta_r$ (the identity if the intersection is already transverse). The connecting map is $fP_r\Theta_r$, where $P_r$ remains the product of the disjointly supported elementary moves. The rotation fixes the selected input and is applied before $P_r$; its support may overlap a support of $P_r$. Its $C^1$ cost can be made arbitrarily small and its $C^{1+\alpha}$ norm and inverse Lipschitz constant are uniformly bounded. In the regularity estimate of Lemma~\ref{lem:reg}, it is therefore included as a factor of the bounded-H\"older precomposition on the right of $P_r$. Let $K_r$ be the finite set of points of the new connecting orbit in $B_r$. It has cardinality at most $L+1=O(r^{-3})$, and subsequent perturbations will fix the first jet at every point of $K_r$.
+
+The domains satisfy \eqref{eq:geom} with $P_0=3$ for the new protected orbit segment. Lemma~\ref{lem:reg} applies to the disjoint elementary moves of Proposition~\ref{prop:tile}; the final transverse correction $\Theta_r$ is included in the factor on the right of $P_r$, as explained after Lemma~\ref{lem:reg}. All previously protected orbit points are outside the complete towers.
+
+\section{Nonresonant periodic derivatives}
+We give a version of the nonresonance argument that is independent of the spectral grid. This ensures that the connecting construction can be repeated, and is also used to choose the initial smooth approximation.
+
+\begin{lemma}[Nonresonance on an open perturbation region]\label{lem:nonres}
+Let $B$ be an open subset of a closed surface, $K_0\subset B$ finite, and let $F\in\operatorname{Diff}^1_m(M)$. Let $R$ be any independently chosen element of $\operatorname{Diff}^1_m(M)$ equal to the identity off $B$ and fixing the first jets on $K_0$. Fix $0<\alpha<1$ for the perturbations. There is a probability distribution of conservative $C^{1+\alpha}$ maps $Q$ equal to the identity off $B$ and to first order on $K_0$, chosen independently of $R$, with arbitrarily small prescribed uniform $C^1$ and $C^{1+\alpha}$ cost, such that almost surely every periodic orbit of $FQR$ that visits $B\setminus K_0$ has nonresonant monodromy. The conclusion holds for every fixed admissible $R$. If $F,R$ are $C^{1+\alpha}$, so is $FQR$; this additional regularity is not needed for the nonresonance conclusion.
+\end{lemma}
+\begin{proof}
+Take a countable basis of inner and outer coordinate rectangles in smooth area charts, with outer closures in $B\setminus K_0$ and the inner closures contained in the outer interiors. Enumerate it with every pair repeated infinitely often. In factor number $k$, take a parameter vector $(U_1,U_2,H_{11},H_{12},H_{22})\in\mathbb R^5$ in the compactly supported mixed generating function, with linear coefficients $U_1,U_2$ and symmetric quadratic coefficient matrix $H$. Choose its joint law to have the Lebesgue density
+\[
+ (2a_k)^{-5}\,\mathbf1_{[-a_k,a_k]^5},\qquad a_k>0,
+\]
+and choose the vectors independently for all $k$ and independently of $R$. The core agrees with the corresponding linear plus quadratic polynomial in the chart coordinates. Take $a_k$ small enough that the resulting smooth map $q_k$ has $\|q_k-\mathrm{id}\|_{C^{1+\alpha}}\leq \epsilon_k$ uniformly, where $\sum_k\epsilon_k$ is as small as desired. All factors preserve area, have support in their outer rectangles, and fix $K_0$ to first order. The ordered left composition $Q_k=q_k\cdots q_1$ converges uniformly over the parameter space in $C^1$ with a uniform H\"older derivative bound to an invertible conservative map $Q$. Indeed, the derivative norms and inverse derivative norms are bounded by products of $1+C\epsilon_k$; the chain rule gives a uniform H\"older bound and the left composition gives summable $C^1$ differences. The same estimates give convergence and the bound for each tail composition. Uniform bi-Lipschitz bounds ensure the limit is a diffeomorphism. The small uniform $C^{1+\alpha}$ cost follows from the corresponding chain estimates, with the identity as the starting map. The whole construction fixes the complement of $B$ and the protected jets. One can choose each $\epsilon_k$ using arbitrarily small absolute budgets, so these constants are independent of the size of $B$.
+
+Fix $R$. Suppose an orbit of minimal period $n$ of $FQR$ meets $B\setminus K_0$. Its $n$ points are distinct, and their images under $QR$ are distinct. At least one of the latter images lies in $B\setminus K_0$, since $Q,R$ preserve $B$ and fix $K_0$ pointwise. Choose an inner/outer pair whose inner core contains this image and whose outer closure avoids the other images. There are arbitrarily late occurrences of this pair in the enumeration. At a sufficiently late occurrence the input points $Q_{k-1}R(z_i)$ to $q_k$ are close to $QR(z_i)$. The chosen query is in the inner core, all others avoid the support, and the mixed generating coordinates of the chosen query are in the core as well, since the displacement at late factors tends to zero. All these are strict open conditions in the point and the five parameters.
+
+Condition on every other factor. At a periodic solution having this isolated core query, the two linear coefficients $U$ change the output of the selected factor in two independent directions. The derivative of the period displacement with respect to $U$ is therefore onto, since the later fixed maps are local diffeomorphisms and the other queries avoid the selected support. Write the Hessian coefficients as $H\in\mathbb R^3$. The implicit function theorem for the periodicity equation gives a local parametrization $U=U(z,H)$, of class $C^1$ (the fixed maps are $C^1$). On fixing $z$ and varying $H$ in this parametrization, the actual orbit remains unchanged: the output of the selected factor is the unique local value producing the original period endpoint, or equivalently the two affine coefficients adjust to keep its gradient at the prescribed input/output pair fixed. All other orbit points and derivative factors are consequently fixed.
+
+In the mixed generating coordinates, the Hessian determines the derivative by the mixed-generating formula above. This map is a smooth local diffeomorphism from the three Hessian coefficients into $SL(2,\mathbb R)$. Thus varying $H$ at fixed $z$ varies the period derivative through an open subset of $SL(2,\mathbb R)$ by left and right multiplication by fixed invertible matrices. Resonance is the countable union of trace levels $2\cos(2\pi k/l)$, Haar-null (these are level sets of a nonconstant analytic function on the connected matrix group). Hence at each fixed $z$ the resonant $H$ form a null set. Fubini in $(z,H)$ gives a null subset of this local parametrization. Its image in parameter space under the locally Lipschitz map $(z,H)\mapsto(U(z,H),H)$ is null, since both spaces have dimension five. The periodicity solution space in the isolated-query region is second countable, so countably many such local charts suffice. The result holds for each fixed $n$ and factor after conditioning on the others. For measurability, the finite-parameter factors depend continuously in $C^1$ on their coefficients, and the uniform convergence makes the infinite composition continuous on the countable product of compact coefficient boxes. For each fixed period and resonance, the existence of a fixed point of the corresponding iterate with the given trace and with the selected isolated core visit can be tested on a countable exhaustion of the open visit conditions by closed sets. These are projections of closed subsets of compact products with $M$ and hence Borel. This justifies Fubini; equivalently the periodicity relation can be considered on these compact exhaustions before conditioning. Countable union and Fubini over factors, periods, and $R$ prove the assertion, since every periodic orbit in question has at least one of the isolated late core queries just described.
+\end{proof}
+
+Apply the lemma with $F=fP_r\Theta_r$, $B=B_r$ and $K_0=K_r$. Here $P_r$ is the product of the disjoint elementary moves, $\Theta_r$ the final rotation fixing the connecting input, and $K_r$ the new orbit points in $B_r$, as constructed in Section~\ref{sec:connecting}. Use the final map $g_r=fP_r\Theta_r Q_r R_r$, with $Q_r$ and $R_r$ independent. In the spectral estimates condition on $Q_r$; the fixed base for the inducing is $S_fP_r\Theta_r Q_r$, still preserving normalized area on $B_r$. The recurrence and spectral averaging calculations depend only on this preservation, uniform derivative bounds for the precompositions, and the independent motion and quadratic jets in $R_r$. The factors $Q_r$ and $R_r$ fix the protected jets, while $\Theta_r$, $Q_r$ and $R_r$ all have uniformly bounded H\"older derivatives and inverse Lipschitz constants. Thus $\Theta_r Q_r R_r$ satisfies the hypothesis on the factor to the right of $P_r$ in Lemma~\ref{lem:reg}. The inducing identity and Proposition~\ref{prop:repair} apply with the fixed precomposition $P_r\Theta_r Q_r$, and their estimates are uniform over $Q_r$. Nonresonance has probability one jointly with the spectral family, so one can select a realization satisfying the spectral lower bound and nonresonance simultaneously. Orbits wholly outside $B_r$ are unchanged, including derivatives. A periodic orbit containing a point of $K_r$ belongs to a protected periodic orbit, since the other protected orbits are nonperiodic and the connecting jets fix them. These are hyperbolic. Consequently the property of nonresonance is retained on all changed periodic orbits. 
+
+\section{Generic finite-time growth of derivatives}\label{sec:genericgrowth}
+We prove that for a residual set of conservative $C^1$ diffeomorphisms, arbitrarily large finite-time derivative norms occur at a common time on sets of arbitrarily large measure. No assumption of ergodicity is used.
+
+\begin{lemma}[A finite invariant metric implies tight derivative norms]\label{lem:tight}
+Suppose that $f$ has an invariant measurable positive-definite metric on an invariant set $R$ of positive area. Normalize the metric to determinant one relative to area. Then
+\[
+ \lim_{K\to\infty}\sup_{n\geq1}m\{x\in R:\|D_x f^n\|>K\}=0.
+\]
+\end{lemma}
+\begin{proof}
+In area-orthonormal measurable frames write the metric as $G_x$ and put $C_x=G_x^{-1/2}$. Its invariance implies
+\[
+ D_x f^n C_x=C_{f^n x} O_n(x),\qquad O_n(x)\in SO(2).
+\]
+For every $\eta>0$ choose $K_0$ so that both $\|C_x\|,\|C_x^{-1}\|\leq K_0$ off a subset of $R$ of area less than $\eta$. If both endpoints belong to this good set the derivative norm is at most $K_0^2$. The union bound and invariance give an exceptional area at most $2\eta$, uniformly in $n$.
+\end{proof}
+
+\begin{lemma}[Shear growth on a fixed fraction of a metric region]\label{lem:sheargrowth}
+There is an absolute constant $c_0>0$ with the following property. Suppose $f\in\operatorname{Diff}^1_m(M)$ is aperiodic modulo zero on an invariant set $R$ of positive area and preserves there a finite invariant measurable metric. For every $C^1$ neighborhood $\mathcal U$ of $f$ and every $L>0$, there are $g\in\mathcal U$ and $n\geq1$ for which
+\[
+ m\{x\in R:\|D_xg^n\|>L\}>c_0 m(R).
+\]
+The set $R$ here is the old measurable set; no invariance of it for $g$ is asserted.
+\end{lemma}
+\begin{proof}
+Fix finitely many area charts with relatively compact smaller chart domains covering $M$. Comparisons with the background norm use fixed constants. On the Euclidean unit disk choose a smooth cutoff $\chi$ with compact support in the disk and equal to one on the disk of radius $9/10$. The compactly supported Hamiltonian $k^{-2}\chi(u,v)\cos(kv)$, with an appropriate choice of sign, has flow $\Phi_k^t$ satisfying $\|D\Phi_k^t-I\|\leq e^{C|t|}-1$, uniformly in the integer $k$. On the square $[-1/2,1/2]^2$, for $0\leq t\leq T$ and $k\geq10T$, the flow and derivative are
+\[
+ \Phi_k^t(u,v)=(u+t k^{-1}\sin(kv),v),\qquad
+ D\Phi_k^t=\begin{pmatrix}1&t\cos(kv)\\0&1\end{pmatrix}.
+\]
+The formula holds because the horizontal displacement is at most $1/10$, so these trajectories stay in the region where the cutoff is one. On a subset of this square of area at least $1/2$, $|\cos(kv)|\geq1/2$ for all sufficiently large $k$ (the exceptional proportion from the two incomplete periods tends to zero).
+
+Write $a=m(R)$. Choose $K_0$ so large that the set of points of $R$ where the invariant area frame $C_x$ or its inverse has norm greater than $K_0$ has area less than $a/4096$, using coordinate frames and increasing constants to account for the finite atlas. Choose $\tau>0$ small depending on the allowed perturbation. Then choose $n$ so large that $c\tau n/K_0^4>L$ for the fixed comparison constant $c>0$ used below.
+
+Take a measurable Rokhlin tower \cite{CFS} of height $2n$ in $R$ with union of area greater than $(1-1/64)a$. Discard base points for which more than $n/8$ of the $2n$ levels lie outside the frame-bound set. Markov's inequality, applied on the base to the number of bad levels, shows that the discarded tower area is less than $16a/4096$. Truncate the base frames at a further large bound (after $n$ has been fixed), and take a compact subset $E$ of the remaining base such that $2n m(E)>3a/4$. Its finitely many compact levels are disjoint. Choose an open neighborhood $U$ of $E$ whose first $2n$ levels remain disjoint, with $2n m(U\setminus E)<a/1000$.
+
+For each center $x\in E$, choose its area chart $\chi_x$ and let $C_x$ denote the invariant area frame in these chart coordinates. For a radius $r>0$ define the disk parametrization $T_0(z)=\chi_x^{-1}(\chi_x(x)+r C_x z)$ for $z$ in the Euclidean unit disk, and the parametrization $T_j=f^j\circ T_0$ of level $j$. Let $L_j$ be the center matrix of $r^{-1}D(\chi_{f^jx}\circ T_j)(0)$, equal to the matrix of $D_x f^j C_x$ in the corresponding endpoint coordinates, and $q_j=\|L_j\|\,\|L_j^{-1}\|$. It is at least one. At good levels $q_j\leq C K_0^2$, because the invariant frame gives $L_j=C_{f^j x}O_j$ with bounded orthogonal factor in area-orthonormal coordinates. Uniform chart comparison factors can be absorbed into $C$. On level $j$ define the perturbation
+\[
+ T_j\Phi_k^{s_j}T_j^{-1},\qquad s_j=\tau/q_j.
+\]
+It preserves area, since $T_j$ scales the area of the unit disk by the constant $r^2$. In the affine center model its derivative differs from identity by at most $q_j(e^{Cs_j}-1)\leq C\tau e^{C\tau}$. For the true $C^1$ maps $T_j$, the derivatives of the normalized maps $r^{-1}T_j$ converge uniformly, in the corresponding coordinates, to the center matrix $L_j$ as $r\downarrow0$. At fixed $x,n$ the conjugation error therefore tends to zero, uniformly in $k$, since the flow derivatives are uniformly bounded. Displacements tend to zero as well. We choose $r$ small enough for the required $C^1$ perturbation and for the normalized derivatives and inverse derivatives on good levels to have norms at most $C K_0$. The supports are inside their levels and equal to identity on collars. All these conditions hold for every sufficiently small $r$.
+
+After the base-frame truncation, this family of ellipses has bounded eccentricity, so the Vitali covering theorem for regular families, due to Lebesgue \cite[Ch.~IV]{Saks}, gives a finite disjoint selection of base disks covering all but an arbitrarily small area of $E$. Use sufficiently small disks contained in $U$; their native towers are disjoint. Shrinking the finite selection slightly if necessary gives disjoint closed support domains. The total castle area can be taken greater than $3a/4$ (choose the truncations with strict margin). Its area outside $R$ is less than $a/1000$, since every level of $E$ belongs to $R$ modulo zero. Apply the above corrections on all the levels, extended by the identity, and put $g=fP$. The uniform $C^1$ estimates, the smallness of $\tau$ and disjoint supports give $g\in\mathcal U$.
+
+Let $S_j=\sum_{i<j}s_i$ on any selected column. Since $T_j^{-1}$ sends the level to its original disk coordinates and the flows in each level add their times, the exact identity is $g^n\circ T_j\circ\Phi_k^{S_j}=T_{j+n}\circ\Phi_k^{S_{j+n}}$ for $0\leq j<n$. Choose $k$ large enough for the explicit flow formula for all these times, since $S_{2n}\leq2n\tau$. There are at least $7n/8$ indices $j<n$ for which both $j$ and $j+n$ are good; every interval of $n$ successive levels of a selected column contains at least $7n/8$ good levels. For such a $j$,
+\[
+ S_{j+n}-S_j\geq c'\tau n/K_0^2.
+\]
+On the image of the above square subset where $|\cos(kv)|\geq1/2$, the normalized derivatives at the two endpoint levels have bounded norms and inverse norms. The shear derivative between them gives $\|Dg^n\|\geq c\tau n/K_0^4>L$ (the spatial factor $r$ cancels). The subset has relative area at least $1/(2\pi)$ of its disk. Its images at different starting levels are disjoint. Thus a fixed positive fraction of the castle has the indicated derivative growth. Subtract its area outside $R$, less than $a/1000$, to obtain the claim; for example $c_0=1/1000$ is smaller than the lower bound $(3/4)(7/16)(1/(2\pi))-1/1000$. No continuity of the metric was needed on a set of positive measure: only its values at the chosen centers and continuity of finitely many iterates of $f$ were used.
+\end{proof}
+
+\begin{proposition}[Generic absence of finite invariant metrics]\label{prop:nometric}
+There is a residual set of conservative $C^1$ diffeomorphisms on a closed surface for which no invariant set of positive area admits a finite invariant measurable metric.
+\end{proposition}
+\begin{proof}
+First restrict to the residual set of maps aperiodic modulo area. For completeness, this follows from finite-period nondegeneracy: for each $n$ the condition that $1$ is not an eigenvalue at any fixed point of $f^n$ is open (compactness and the implicit function theorem), and it is dense by Lemma~\ref{lem:nonres} applied directly to a conservative $C^1$ map, with $B=M$, $K_0=\varnothing$, $R=\mathrm{id}$. That lemma gives no root-of-unity eigenvalues at any minimal period, so $1$ is not an eigenvalue of any iterate of a periodic derivative. A compact discrete fixed-point set is finite; the countable union has zero area.
+
+Fix a countable uniformly dense family $\mathcal F\subset C(M,[0,1])$. For a positive integer $L$, positive rational $c$, and $\varphi\in\mathcal F$, the set
+\[
+ \mathcal U_{L,c,\varphi}=\bigcup_{n\geq1}\left\{g:\int\varphi(x)\mathbf1_{\{\|D_xg^n\|>L\}}\,dm>c\right\}
+\]
+is open by continuity of the finite-time derivative in $C^1$ and lower semicontinuity of the integral of the strict-threshold indicator with nonnegative weight. If $f$ admits an invariant metric on $R$, $a=m(R)>0$, take $\varphi$ with $\|\varphi-\mathbf1_R\|_1<c_0 a/8$, and a rational $c$ between $c_0 a/2$ and $3c_0a/4$. Lemma~\ref{lem:sheargrowth} puts $f$ in the closure of $\mathcal U_{L,c,\varphi}$ for every $L$. By Lemma~\ref{lem:tight}, for a sufficiently large integer $L$ the weighted integral at $f$ is less than $c_0a/4<c$ for every $n$. Thus $f$ belongs to the boundary of one of these open sets. The triples $(L,c,\varphi)$ form a countable set and the boundaries of open sets are nowhere dense. This proves the proposition.
+\end{proof}
+
+\begin{lemma}[An invariant nonatomic projective kernel produces a metric]\label{lem:projectivemetric}
+Let $\xi_x$ be a measurable family of nonatomic probabilities on the projective tangent fibers, equivariant under $\mathbb P(Df)$ over an invariant measurable set of positive area. Then that set carries a finite invariant measurable metric of determinant one.
+\end{lemma}
+\begin{proof}
+In an area-orthonormal frame at $x$, for a nonatomic probability $\xi$ on $\mathbb P^1$ minimize
+\[
+ \mathcal V_\xi(Q)=\int\log\frac{v^TQv}{|v|^2}\,d\xi([v])
+\]
+over symmetric positive-definite $Q$ of determinant one. Choose $d>0$ such that the mass of every angular $d$-ball is less than a fixed $c<1/2$; such a $d$ exists by compactness and non-atomicity. If $Q$ has eigenvalues $e^t,e^{-t}$, the logarithm is at least $t+2\log\sin d$ off the $d$-ball about the contracting eigenline, and at least $-t$ everywhere. Hence the functional is proper and attains a minimum. Along a nonconstant symmetric-space geodesic it is the integral of $\log(ae^{s}+be^{-s})$ after reparametrization, strictly convex except for the two fixed exceptional directions; they have zero measure. This gives uniqueness. Measurability follows by taking successive approximate minima on a fixed countable dense set of matrices; properness and uniqueness force the approximants to converge. For any area-preserving linear isomorphism $A$, the change of variables gives
+\[
+ \mathcal V_{A_*\xi}(A^{-T}QA^{-1})
+ =\mathcal V_\xi(Q)-\int\log(|Av|^2/|v|^2)\,d\xi.
+\]
+The last integral is independent of $Q$. Thus the minimum is equivariant, giving the required metric.
+\end{proof}
+
+\begin{corollary}[Singularity of invariant projective lifts]\label{cor:singular}
+For the generic maps in Proposition~\ref{prop:nometric}, every invariant probability on $\mathbb P(TM)$ with base marginal $m$ is singular with respect to projective volume $\nu=m\,d\theta$, where $d\theta$ is normalized angular measure in each fiber.
+\end{corollary}
+\begin{proof}
+The projective derivative and its inverse preserve the null sets of $\nu$ (Fubini, preservation of the base measure, and smooth invertible fiber maps). Thus the absolutely continuous part of an invariant measure is invariant. If it has positive mass, its base marginal is $w(x)m$ with $0\leq w\leq1$, and $w$ is invariant. Its normalized conditional probabilities on $\{w>0\}$ are nonatomic and equivariant, giving the forbidden metric of Lemma~\ref{lem:projectivemetric}. This proves the corollary. 
+\end{proof}
+
+\begin{proposition}[Large derivative norms at a common time]\label{prop:largeN}
+For every $f$ as in Corollary~\ref{cor:singular} and every $A>0$,
+\begin{equation}\label{eq:Cesaro}
+ \frac1L\sum_{n=1}^L m\{x:\log\|D_x f^n\|\leq A\}\longrightarrow0.
+\end{equation}
+In particular, for every $\eta>0$ there are arbitrarily large $N$ such that $m\{\log\|Df^N\|>A\}>1-\eta$.
+\end{proposition}
+\begin{proof}
+Here $\nu$ denotes projective volume $m\,d\theta$ and $\pi$ the projection to $M$. Put $\mathcal D=\mathbb P(Df)$ and $E_n=\{\|Df^n\|\leq e^A\}$. Let $\nu_n=\mathcal D^n_*\nu$ and let $\sigma_n$ be the pushforward of $\nu$ restricted to $\pi^{-1}(E_n)$. The angular Jacobian of an area-preserving linear map $C$ at a unit vector is $1/|Cv|^2$ in absolute value; the inverse angular density on $E_n$ is therefore bounded by $e^{2A}$. Base area is unchanged, so $0\leq\sigma_n\leq e^{2A}\nu$ and $\sigma_n\leq\nu_n$. The total mass of $\sigma_n$ is $m(E_n)$. If the left side of \eqref{eq:Cesaro} did not tend to zero, take a subsequence along which it is bounded below and weak limits of both Ces\`aro averages. The limit $\bar\nu$ of the full averages is invariant and projects to $m$, whereas the restricted limit has positive mass and is dominated both by $\bar\nu$ and by $e^{2A}\nu$. Domination passes to weak limits by testing against nonnegative continuous functions. This contradicts Corollary~\ref{cor:singular}. The common-time assertion follows from the nonnegativity of the summands.
+\end{proof}
+
+\section{From a large finite-time norm to almost-full hyperbolic area}\label{sec:largemass}
+We next construct an inducing domain for which almost all the area is covered by return towers of the same height, with large derivative norm on their bases. The domain-uniform error in Proposition~\ref{prop:domainuniform} then controls the loss of hyperbolic measure.
+
+\begin{lemma}[A geometric section with large, constant-roof returns]\label{lem:tower}
+Let $f$ be a conservative $C^1$ diffeomorphism of $M$ that is aperiodic modulo zero. Suppose $m\{\log\|Df^N\|>A+1\}>1-\eta$. Given $\eta>0$ sufficiently small, there is an open finite union $B$ of coordinate rectangles, with piecewise smooth boundary, and a conservative $C^{1+\alpha}$ map $F$ arbitrarily $C^1$-close to $f$ with nonresonant periodic monodromies, such that for
+\[
+ G=\{z\in B:\tau_F(z)=N,\ \log\|D_zF^N\|>A\}
+\]
+we have
+\begin{equation}\label{eq:goodroof}
+ N m(B)\leq1+\eta,\qquad N m(G)>1-4\eta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $k$ so large that $1/k<\eta$. A height $kN$ Rokhlin tower with base $E$ covers more than $1-\eta$ of area. For $0\leq j<N$ set $D_j=\bigcup_{i=0}^{k-1}f^{j+iN}E$. Each has measure $k m(E)$, so $N m(D_j)\leq1$. Its first $k-1$ levels as a section have return time exactly $N$: every intervening point belongs to a distinct non-section level of the original height-$kN$ tower. Summing over $j$, their total measure is greater than $1-2\eta$, and the large-derivative condition excludes less than another $\eta$. Thus some $j$ has a measurable good subset $G_0\subset D_j$ with $N m(G_0)>1-3\eta$.
+
+Fix that $j$, write $D=D_j$, and approximate it in measure by a finite union $B$ of open coordinate rectangles with null boundary and a linear boundary-neighborhood bound. Take $m(B\triangle D)<\eta/[4N(N+1)]$. For $f$, the difference between the two tests of membership along times $0,\ldots,N$ is confined to a set of measure at most $(N+1)m(B\triangle D)$. The corresponding loss after multiplication by $N$ is less than $\eta/4$. For fixed $B$ and $N$, if $F\to f$ uniformly, the membership tests for $F^i$ and $f^i$ in $B$ agree outside a set of measure tending to zero: use the finite-iterate uniform convergence and the fact that $m(\partial B)=0$. Also $D F^N$ converges uniformly in $C^1$ approximation, so the strict margin $A+1$ supplies the threshold $A$. Apply the surface regularization in Lemma~\ref{lem:surfreg} to approximate $f$ in $C^1$ by a smooth conservative map. A further arbitrarily small uniform $C^1$ perturbation by the nonresonance family of Lemma~\ref{lem:nonres} on $M$ makes the resulting $F$ nonresonant and retains $C^{1+\alpha}$ regularity. Make both changes small enough that the additional area loss, times $N$, is less than $\eta/4$. The upper bound on $N m(B)$ follows directly from its approximation to $D$, and the lower bound in \eqref{eq:goodroof} follows with strict margin. All choices of approximations occur after fixing $N$.
+\end{proof}
+
+\begin{proposition}[Almost-full hyperbolic measure; surface reduction]\label{prop:surfacehyperb}
+For any $f_0\in\operatorname{Diff}^1_m(M)$, any $C^1$ neighborhood $\mathcal V$ of $f_0$, and every $\delta>0$, there is $g\in\mathcal V\cap\operatorname{Diff}^{1+\alpha}_m(M)$ with nonresonant periodic monodromies and
+\[
+ m(H_g)>1-\delta.
+\]
+
+\end{proposition}
+\begin{proof}
+Take $f\in\mathcal V$ satisfying the generic conclusions of Section~\ref{sec:genericgrowth}; this is possible by Baire's theorem. Choose a smaller neighborhood of $f$ and a budget $\zeta>0$ for $P$ so that $F P\in\mathcal V$ whenever $F$ is in that smaller neighborhood and $\|P-\operatorname{id}\|_{C^1}<\zeta$. This follows from continuity of composition in $C^1$. The constant $C_\zeta$ in Proposition~\ref{prop:domainuniform} is fixed now, before choosing a return time. Choose a uniform $C_1$ with $\log\max(\|DP\|,\|DP^{-1}\|)\leq C_1$ for all allowed kicks. Choose $A>C_1$ sufficiently large and $\eta>0$ sufficiently small that
+\[
+ 4\eta+(1+\eta)\frac{C_\zeta+C_1}{A-C_1}<\delta.
+\]
+Proposition~\ref{prop:largeN} supplies a common time $N$ with the hypothesis of Lemma~\ref{lem:tower}, for the threshold $A+1$. Apply that lemma to get $F,B,G$ as in \eqref{eq:goodroof}. Proposition~\ref{prop:domainuniform} yields $g=FP$ satisfying \eqref{eq:domainspectral} and nonresonance. Let $Z\subset B$ denote the zero-exponent set of $S_g$. It is invariant modulo zero. Since area-preserving two-dimensional cocycles have nonnegative top exponent, subadditivity on its invariant complement gives
+\[
+ \int_B\lambda^+_{S_g}\,d\mu\leq\int_{B\setminus Z}\log\|DS_g\|\,d\mu.
+\]
+This follows from the first-iterate upper bound in Kingman's theorem restricted to the invariant complement; the one-step log norm is integrable by Kac. By $S_g=S_F P$ and invariance under $P$,
+\[
+ \int_B\log\|DS_g\|\,d\mu\leq\int_B\log\|DS_F\|\,d\mu+C_1.
+\]
+Subtract the lower bound \eqref{eq:domainspectral} from these inequalities. We obtain
+\begin{equation}\label{eq:lossweight}
+ \int_Z\log\|DS_g\|\,d\mu\leq C_\zeta+C_1.
+\end{equation}
+Put $G'=P^{-1}G$. Its points have roof $\tau_g=N$, and $\log\|DS_g\|>A-C_1$ there. Thus $\mu(Z\cap G')\leq (C_\zeta+C_1)/(A-C_1)$. The disjoint pieces of the return tower over $G'$ have total area $Nm(G')=Nm(G)>1-4\eta$. The sign of the induced Lyapunov exponent on the section is the same as that of the full exponent, by the inducing formula and the finite conditional mean roof. Every level over $G'\setminus Z$ is therefore hyperbolic modulo zero. We only count the towers over $G'$, so no estimate on the other return times is needed. Using \eqref{eq:goodroof},
+\[
+ \begin{split}
+ m(M\setminus H_g)
+ &\leq 1-Nm(G')+Nm(B)\,\mu(Z\cap G')\\
+ &\leq 4\eta+(1+\eta)\frac{C_\zeta+C_1}{A-C_1}<\delta.
+ \end{split}
+\]
+The estimate is independent of the absolute length of the chosen tower. The maps $F$ and $g$ lie in the prescribed neighborhood by construction. This proves the proposition.
+\end{proof}
+
+\section{Proofs of the main theorems}\label{sec:surfaceassembly}
+\subsection{Proof of the merger theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:target}]
+Choose hyperbolic periodic representatives $p_1,\ldots,p_k$ of finitely many positive-area ergodic homoclinic classes such that
+\[
+ m\left(\bigcup_{i=1}^k\Hc_f(p_i)\right)>m(H_f)-\delta/2.
+\] Choose $p_1$ as the reference. If $k=1$, take $g=f$. Otherwise choose in advance a finite sequence of perturbation budgets whose sum stays within the given $C^1$ neighborhood (one may use successive sufficiently small balls for the fixed finite construction). Choose measure losses for all representatives and all stages with sum less than $\delta/2$, and with the total loss for each representative smaller than half the measure of its original class. Choose integrated exponent losses whose sum is less than $\delta$.
+
+At stage $j$, the current map $F$ has the same periodic representatives, and for every $2\leq i\leq j$ we have selected a witness point
+\[
+ z_i\in W_F^u(O(p_1))\pitchfork W_F^s(O(p_i)).
+\]
+The protected set is the union of all periodic representatives and the complete orbits of these witness points. It is compact and countable, since the two tails of each witness orbit accumulate only on its two periodic limit orbits. The induction starts with $j=1$ and no witness points. If the desired transverse intersection with $W_F^s(O(p_{j+1}))$ already exists, select one witness $z_{j+1}$ in it and add its complete orbit to the protected set for every subsequent stage. Keep $F$ unchanged and proceed to the next stage. If no such intersection exists, apply the relative path and passage construction of Section~\ref{sec:connecting} with reference map $F$, protecting the entire set just defined. It gives $F P_r\Theta_r$ with a transverse connection and with its perturbation confined to $B_r$ satisfying \eqref{eq:geom}. The connecting orbit has only polynomially many points in $B_r$. The finite set of these points is protected to first order in the following step.
+
+Include the independent nonresonance perturbation of Lemma~\ref{lem:nonres} and apply Proposition~\ref{prop:repair}, conditioning on $Q_r$ as in Section~\ref{sec:connecting}, to obtain $F_r=F P_r\Theta_r Q_r R_r$. The connecting map $FP_r\Theta_r$ has the new transverse connection and preserves the old orbits; $\Theta_r$ acts first, fixing its selected input, and $P_r$ is the disjoint product. The factors $Q_r,R_r$ preserve the new orbit and its first jets as well. For Lemma~\ref{lem:reg} the uniformly bounded-H\"older factor is $\Theta_r Q_r R_r$. The integrated exponent satisfies $\Lya(F_r)\to\Lya(F)$ and every periodic orbit of $F_r$ is nonresonant. The maps have uniformly bounded derivatives and inverse derivatives and equal $F$ off the shrinking domains. Thus $DF_r\to DF$ in measure. Also $F_r\to F$ uniformly: a point in $B_r$ is at distance $O(\sqrt{m(B_r)})$ from its complement by the area lower bound for small metric balls; use the common Lipschitz bound and equality on that complement.
+
+Lemma~\ref{lem:reg} supplies the tempered local estimates along the final repaired orbits. The reference-curve condition of Proposition~\ref{prop:retain} holds because the paths are chosen transverse to the stable and unstable manifolds of all the finitely many reference saddles. Apply that proposition simultaneously to them. By taking $r$ sufficiently small we meet the allotted losses in exponent and in the measures of all the old classes. The closures of the perturbation domains have positive distance from the compact protected set by Section~\ref{sec:connecting}. Hence $F_r=F$ on a neighborhood of that set. For a previously selected witness, a sufficiently short compact unstable arc through the witness has all its backward iterates in this neighborhood: the backward iterates of the arc contract to the periodic orbit, which is in the protected set, and the finitely many earlier iterates can be kept in the neighborhood by shortening the arc. The same holds for forward iterates of a sufficiently short stable arc. Both arcs are therefore unchanged and remain transverse. This also applies to witnesses selected without perturbation.
+
+For the new connection, $Q_r$ and $R_r$ preserve its entire orbit and its derivative along that orbit: inside $B_r$ their first jets are fixed at every protected input, and outside $B_r$ they have the identity first jet. The orbit converges to the same two saddle orbits in the corresponding time directions, so it is still a heteroclinic orbit. Its stable and unstable tangent lines are also unchanged. Indeed along the forward tail the maps agree on a neighborhood of the limiting saddle orbit, and its stable tangent is transported to the witness by the unchanged finite derivative product; use the backward tail for the unstable tangent. Thus the new connection supplies a transverse witness $z_{j+1}$ for $F_r$. Add its complete orbit to the protected set and take $F_r$ as the current reference map. This completes the induction step.
+
+At the end, all the selected periodic representatives still have positive-area Pesin homoclinic classes. The protected witness for each of the $k-1$ links is still a transverse intersection for the final map. These one-way heteroclinic intersections connect the graph of representatives, so the conservative homoclinic criterion in Section~1 makes all these classes equal modulo zero. Their common class $\mathcal E$ is a hyperbolic ergodic component. It contains the original union except for a set of measure bounded by the sum of all the allotted class losses. Consequently
+\[
+ m(\mathcal E)>m(H_f)-\delta,\qquad |\Lya(g)-\Lya(f)|<\delta.
+\]
+This proves the theorem with the prescribed perturbation budget.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:generic}}
+\begin{proof}[Proof of Theorem~\ref{thm:generic}]
+Let a $C^1$ neighborhood and $\delta>0$ be given. First apply Proposition~\ref{prop:surfacehyperb} in a smaller neighborhood, with hyperbolicity loss below $\delta/2$. Its output has nonresonant periodic monodromies. Apply Theorem~\ref{thm:target} with remaining perturbation budget and class loss below $\delta/2$. The resulting $h$ belongs to the original neighborhood, is $C^{1+\alpha}$, and has an ergodic hyperbolic component of area greater than $1-\delta$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:generic}}
+\begin{proof}[Proof of Corollary~\ref{cor:generic}]
+Fix a continuous observable $\phi:M\to\R$ with $\int_M\phi\,dm=0$. For $h\in\operatorname{Diff}^1_m(M)$, let $A_N^h\phi=N^{-1}\sum_{i=0}^{N-1}\phi\circ h^i$, and let $\mathcal I_h$ denote the invariant sigma-algebra of $h$ modulo $m$. Given a nonempty $C^1$ open set $\mathcal U$ and $\delta>0$, choose by Theorem~\ref{thm:generic} a map $h\in\mathcal U$ with an ergodic component $E$ of area $m(E)>1-\delta$. On $E$ the conditional expectation $\E_m(\phi\mid\mathcal I_h)$ is the constant $m(E)^{-1}\int_E\phi\,dm$. Hence
+\[
+ \int_E|\E_m(\phi\mid\mathcal I_h)|\,dm
+ \leq (1-m(E))\|\phi\|_\infty,
+ \qquad
+ \int_{M\setminus E}|\E_m(\phi\mid\mathcal I_h)|\,dm
+ \leq (1-m(E))\|\phi\|_\infty.
+\]
+The mean ergodic theorem, or dominated convergence for the Birkhoff averages, gives $L^1$ convergence of $A_N^h\phi$ to this conditional expectation. Thus for every $s\geq1$ the set
+\[
+ \bigcup_{N\geq1}\{h:\|A_N^h\phi\|_1<1/s\}
+\]
+is dense (choose $\delta$ small) and open (each finite average varies continuously in the uniform topology). Intersect these sets over $s$ and a countable uniformly dense family of continuous mean-zero functions. At a map in this residual set, conditional expectation is a contraction on $L^1$ and $\E_m(A_N^h\phi\mid\mathcal I_h)=\E_m(\phi\mid\mathcal I_h)$; hence the conditional expectation of each such observable is zero. Density gives the same conclusion for every mean-zero $L^1$ observable. The invariant sigma-algebra is trivial. This proves the corollary.
+\end{proof}
+
+\section{Maps preserving an area density}\label{sec:orientation}
+The preceding statements and proofs are initially written using a preserved area form on an oriented surface. The extension to a closed surface with a smooth positive area density, including orientation-reversing maps or a nonorientable surface, needs a small modification of the spectral calculation. We give the modification here.
+
+Use the orientation double cover $\pi:\widehat M\to M$, with its canonical lift $\widehat F(x,o)=(F(x),D_xF(o))$ for each diffeomorphism $F$. This lift preserves the natural orientation, and it preserves the normalized lifted area; the lifted background metric can be the pullback metric, since multiplying area by a constant has no effect on the determinant identities. If $M$ is orientable the cover may have two components; the lifted induced map need not be ergodic. Lemma~\ref{lem:finite} does not assume ergodicity, and the inducing formula \eqref{eq:kac} is applied downstairs. For $B\subset M$ use $\widehat B=\pi^{-1}(B)$ and its normalized induced area $\widehat\mu$, which projects to $\mu$. The roof is the same as the first return to $B$ downstairs, the induced derivative cocycle lifts, and the logarithmic norms and Lyapunov exponents coincide with those downstairs. The derivative in oriented frames upstairs is in $SL(2,\R)$.
+
+Generate all the local conservative repair maps downstairs, in area-density charts. Their canonical lifts commute with the deck involution and are locally the same chart formulas on both sheets. Do not choose independent parameters on the two sheets. In Sections~\ref{sec:jets}--\ref{sec:rec}, the label of a query is its original downstairs cell, even for a trajectory that changes sheets. In particular, an isolated query means a single visit to that cell on either sheet. At a fixed input upstairs, fixing the downstairs actual output determines the upstairs output: the local repair acts within its chart piece and its lift stays on that local sheet. The first-query and no-revisit assertions downstairs give identical lifted orbit assertions. Use the same two independent alternating angles in oriented area-orthonormal frames upstairs. In a downstairs area chart the source frame $C_x$ of Section~\ref{sec:jets} may have determinant $\epsilon_x=-1$ rather than $+1$. In that case use the determinant-$\epsilon_x$ parameterization
+\[
+ DR\,C_x=[-\epsilon_x J_0v/|v|^2+s v,\ v].
+\]
+The right-shear variation and all uniform Jacobian estimates are unchanged. In the Jacobi calculation the return matrix in the lifted oriented frames has determinant $+1$, so the matrices remain real symmetric Jacobi matrices. For midpoint recurrence use the projected physical distance and integrate over $\widehat\mu$; its projected marginal is $\mu$ for every fixed map. Propagating the fresh-output density downstairs and applying the stationarity of the projected orbit give exactly the same recurrence estimate. Equivalently one may use the same proof of Lemma~\ref{lem:mid} on the downstairs induced map. The spectral repeated-query count on the cover is bounded by that downstairs count; the larger repeated-query exclusion is intentional. Thus the bounds on the integrated exponents and the repair selection apply downstairs, with precisely the same area accounting. It is not necessary to merge classes upstairs or to descend an independently perturbed map.
+
+All other arguments use local area-density charts, absolute determinants equal to one, or norms and angles, and work on the original surface. The nonresonance argument in Lemma~\ref{lem:nonres} opens the periodic derivative within its fixed determinant-sign component. In the determinant-$-1$ component the only roots of unity that can occur are real eigenvalues $1,-1$, and their occurrence is exactly the trace-zero condition; this is also a Haar-null trace level. The determinant-$+1$ case is unchanged. The orthogonal factors in the invariant metric and shear-tower proofs belong to $O(2)$ instead of necessarily $SO(2)$; their norms and inverses are still one. The projective Jacobian formula uses its absolute value and the metric minimization is equivariant under either determinant sign. The local moves in the connecting proof preserve the density in local charts, independent of the orientation of the iterated charts. The stable-manifold comparison and the homoclinic criterion are statements on the original manifold with smooth invariant measure. This gives the same argument for closed connected surfaces regardless of orientability. Surfaces with boundary are not included in the statements.
+
+
+\subsection{Regularization in area-density charts}\label{subsec:surfreg}
+The regularization needed in Lemma~\ref{lem:tower} is the two-dimensional case of the classical symplectic smoothing problem studied by Zehnder~\cite{Zehnder}. We give the local generating-function proof for smooth positive densities, so no orientability assumption or higher-dimensional conservative regularization theorem is needed.
+
+\begin{lemma}[Conservative regularization on a surface]\label{lem:surfreg}
+Let $m$ be a smooth positive density on a closed smooth surface $M$. Every $f\in\operatorname{Diff}^1_m(M)$ is the $C^1$ limit of elements of $\operatorname{Diff}^{\infty}_m(M)$.
+\end{lemma}
+\begin{proof}
+Fix a point and choose smooth source and target coordinates in which the density is Euclidean area. Such coordinates exist locally: if the density is $a(u,v)\,|du\,dv|$ with $a>0$, take $x=u$, $y=\int_{v_0}^{v}a(u,t)\,dt$. Reflect the target coordinates if necessary so that the local coordinate expression of $f$ has determinant $+1$. A determinant-one affine change of the target coordinates, using the inverse of the derivative at the chosen point, makes the local derivative there the identity. Shrink the source chart so that, for the coordinate expression $(X(x,y),Y(x,y))$, we have $\partial_yY>1/2$. The same strict inequality holds for maps $g$ in a sufficiently small $C^1$ neighborhood of $f$ on this chart. Work on a small source rectangle where the target coordinate chart contains the image for all these $g$.
+
+For such a map $g$ consider the mixed-coordinate change $(x,y)\mapsto(x,Y(x,y))$. It is a $C^1$ diffeomorphism onto its image since the second coordinate is strictly increasing in $y$. Choose a fixed open rectangle $D$ in its mixed-coordinate image for the original $f$, with closure in that image, and a smaller compact source neighborhood $E$ of the chosen point whose mixed image lies in a rectangle $D'\Subset D$. By shrinking the $C^1$ neighborhood, the mixed-coordinate image for every $g$ contains $\overline D$ and the mixed image of $E$ lies in a fixed compact subset of $D'$. These assertions follow from monotonicity in $y$ and strict margins at the two horizontal edges of the source rectangle. In particular the common mixed-coordinate domain is independent of later small perturbations.
+
+On $D$, write the inverse mixed change and the target map as $(x,Y)\mapsto(x,y(x,Y))$ and $(x,Y)\mapsto(X(x,Y),Y)$, respectively. Preservation of area gives $y_Y=X_x$ on $D$. Thus the one-form $y\,dx+X\,dY$ is closed. Since $D$ is a rectangle, it has a $C^2$ primitive $G$ on $D$, with
+\[
+ y=G_x(x,Y),\qquad X=G_Y(x,Y),\qquad G_{xY}=y_Y=(\partial_yY)^{-1}>0.
+\]
+After reducing the charts and the neighborhood once more, this last derivative is bounded below by a fixed positive constant. Conversely, these equations for any $C^2$ function sufficiently close to $G$ define a $C^1$ area-preserving map: both coordinate changes have determinant $G_{xY}>0$, and their Jacobian ratio is one.
+
+Choose a smooth cutoff $\chi\in C_c^\infty(D)$ equal to one on $D'$. Smooth $G$ by convolution on a neighborhood of $\operatorname{supp}\chi$, obtaining $C^\infty$ functions $G_\varepsilon$ converging to $G$ in $C^2$ there. Set $\widetilde G=G+\chi(G_\varepsilon-G)$ on $D$, using the original $G$ off the cutoff support. Then $\widetilde G\to G$ in $C^2$ and $\widetilde G_{xY}>0$ for small $\varepsilon$. The map $(x,Y)\mapsto(x,\widetilde G_x)$ is one-to-one and has the same image of $D$ as $(x,Y)\mapsto(x,G_x)$: on each vertical interval it is increasing and unchanged near the endpoints. Likewise $(x,Y)\mapsto(\widetilde G_Y,Y)$ has the same image of $D$ as $(G_Y,Y)$, by horizontal monotonicity. Their composition, using the inverse of the first change, is therefore a diffeomorphism between exactly the old source and target domains, preserving area. It agrees with $g$ on a collar of the boundary in physical coordinates and extends by $g$ to a global conservative $C^1$ diffeomorphism. The implicit function theorem and $C^2$ convergence show that this replacement converges to $g$ in $C^1$. On a neighborhood of $E$ its actual mixed points are in $D'$ when the change is small; there $\widetilde G=G_\varepsilon$ and the replacement is smooth.
+
+For clarity, the local operation preserves any previously obtained smoothness on compact sets, provided the smoothing is sufficiently small at that step. If $g$ is smooth on a neighborhood of a compact set $E_0$, its generating function is smooth on the corresponding open mixed-coordinate region, by the smooth implicit function theorem. The change $\chi(G_\varepsilon-G)$ is smooth there. At a point of $E_0$ in the replacement domain the new mixed coordinate tends to the old one; on the compact part of $E_0$ that can meet the support of the replacement, take a positive margin inside the smooth mixed-coordinate region. Hence the new map is smooth on a neighborhood of that part for a sufficiently small change. At the remaining points of $E_0$ the map is unchanged near them. This proves the required preservation of smoothness.
+
+Finally, fix a finite family of the smaller compact source neighborhoods $E_i$ whose interiors cover $M$, and the above chart data for the original $f$. There is a common $C^1$ neighborhood in which all those data work. Apply the local replacement successively, choosing its $C^1$ cost at each step small enough to stay in this neighborhood and to keep the map smooth on a neighborhood of $E_1\cup\cdots\cup E_{i-1}$. After finitely many replacements the map is smooth everywhere. Choose the sum of the replacement costs below any prescribed $C^1$ error. The source and target charts can be chosen independently because the equations preserve the local density, and the new map agrees with the old map on a collar of each replacement domain. Thus the argument works also on nonorientable surfaces and for maps of either local determinant sign.
+\end{proof}
+
+\section*{Formal verification}
+Parts of the argument have been checked in the Lean~4 proof assistant with the Mathlib library \cite{Lean4,Mathlib}; the files are collected in \cite{LeanRepo}. The formal files cover quantitative steps of the proof: recursions and error budgets, summability of the error series, parameter choices, and counting arguments. The dynamical inputs, among them the Pesin theory of Section~\ref{sec:retention} and the perturbation results of \cite{BC}, enter the formal statements as hypotheses. These files compile without errors and without unproved steps, and the axioms they depend on were listed with Lean's \texttt{\#print axioms}. The files for the measurability step of Lemma~\ref{lem:finite} and for the disintegration step of Corollary~\ref{cor:singular} are still being completed and are not part of this check. The formalization does not replace the proofs given here.
+
+\section*{Funding}
+F.~Rodriguez Hertz acknowledges support from NSF grant DMS-2453688 and from the Anatole Katok Chair in Mathematics.
+
+Y.~Shmalo was supported by ERC grant 101041711, the Simons Foundation, Heights Labs,
+Convex Nexus Capital, ISF grants 2258/19 and 4101/25, and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by Google Cloud
+through its education credits program (credit 530550103).
+
+\section*{Declaration on the use of AI}
+The authors did the work and conceived the major parts of the proofs and the directions of the
+argument. AI agents (Anthropic's Claude models and OpenAI's Codex models) audited the proofs, ran
+computations and helped establish the results. They also searched the literature, helped draft the
+text and wrote the Lean files described above. The agents were coordinated through the Mathematics
+Brain~\cite{MathBrain}, a research system built by Y.~Shmalo on the brain framework~\cite{BrainFramework},
+which keeps a searchable store of definitions, theorems, proof attempts and their dependencies.
+The authors take responsibility for the mathematics.
+
+\begin{thebibliography}{99}
+\bibitem{BarreiraPesin} L. Barreira and Ya. Pesin, \emph{Nonuniform Hyperbolicity: Dynamics of Systems with Nonzero Lyapunov Exponents}, Encyclopedia Math. Appl. 115, Cambridge Univ. Press, 2007.
+\bibitem{Pesin} Ya. B. Pesin, \emph{Characteristic Lyapunov exponents and smooth ergodic theory}, Russian Math. Surveys \textbf{32}:4 (1977), 55--114.
+\bibitem{Walters} P. Walters, \emph{An Introduction to Ergodic Theory}, Grad. Texts in Math. 79, Springer, 1982.
+\bibitem{Kac} M. Kac, \emph{On the notion of recurrence in discrete stochastic processes}, Bull. Amer. Math. Soc. \textbf{53} (1947), 1002--1010.
+\bibitem{Kingman} J. F. C. Kingman, \emph{The ergodic theory of subadditive stochastic processes}, J. Roy. Statist. Soc. Ser. B \textbf{30} (1968), 499--510.
+\bibitem{Oseledets} V. I. Oseledets, \emph{A multiplicative ergodic theorem. Lyapunov characteristic numbers for dynamical systems}, Trans. Moscow Math. Soc. \textbf{19} (1968), 197--231.
+\bibitem{PalisdeMelo} J. Palis and W. de Melo, \emph{Geometric Theory of Dynamical Systems: An Introduction}, Springer, 1982.
+\bibitem{CFS} I. P. Cornfeld, S. V. Fomin and Ya. G. Sinai, \emph{Ergodic Theory}, Grundlehren Math. Wiss. 245, Springer, 1982.
+\bibitem{Saks} S. Saks, \emph{Theory of the Integral}, 2nd ed., Monografie Matematyczne 7, Warszawa--Lw\'ow, 1937.
+\bibitem{Lean4} L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+\bibitem{LeanRepo} Lean formalization accompanying this paper, Lean v4.37.0-rc1 with Mathlib commit 31ce06ea; available from the authors.
+\bibitem{BC} C. Bonatti and S. Crovisier, \emph{R\'ecurrence et g\'en\'ericit\'e}, Invent. Math. \textbf{158} (2004), 33--104. \href{https://arxiv.org/abs/math/0306383}{arXiv:math/0306383}. Proposition A.3, Lemma A.7, Proposition A.9 and Appendix A.4.
+\bibitem{C} S. Crovisier, \emph{Perturbations of $C^1$-diffeomorphisms and dynamics of generic conservative diffeomorphisms of surfaces}, \href{https://arxiv.org/abs/1011.4692}{arXiv:1011.4692}. Section IV.3, Proposition IV.5.
+\bibitem{RHRHTU} F. Rodriguez Hertz, M. A. Rodriguez Hertz, A. Tahzibi, R. Ures, \emph{New criteria for ergodicity and nonuniform hyperbolicity}, Duke Math. J. \textbf{160} (2011), 599--629. \href{https://arxiv.org/abs/0907.4539}{arXiv:0907.4539}. Theorem A.
+\bibitem{BCS} J. Buzzi, S. Crovisier and O. Sarig, \emph{Measures of maximal entropy for surface diffeomorphisms}, Ann. of Math. (2) \textbf{195} (2022), 421--508. arXiv:1811.02240; theorem numbers as in the arXiv version.
+\bibitem{KatokClosing} A. Katok, \emph{Lyapunov exponents, entropy and periodic orbits for diffeomorphisms}, Publ. Math. IH\'ES \textbf{51} (1980), 137--173. \href{https://doi.org/10.1007/BF02684777}{doi:10.1007/BF02684777}. Sections 2--3.
+\bibitem{Zehnder} E. Zehnder, \emph{Note on smoothing symplectic and volume preserving diffeomorphisms}, in \emph{Geometry and Topology} (J. Palis and M. do Carmo, eds.), Lecture Notes in Math. \textbf{597}, Springer, 1977, 828--854. \href{https://doi.org/10.1007/BFb0085384}{doi:10.1007/BFb0085384}.
+\bibitem{MathBrain} Y. Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}. Code and card store: \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain framework}, software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+\end{document}
